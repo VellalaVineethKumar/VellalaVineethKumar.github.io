@@ -81,6 +81,14 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:
 .portrait img{width:100%;height:auto;display:block;border-radius:var(--radius);aspect-ratio:864/1054;object-fit:cover}
 .portrait figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--faint);margin-top:8px}
 /* Outcome tiles */
+.org-label{white-space:nowrap}
+.org-icon{
+  display:inline-block;width:23px;height:23px;object-fit:contain;vertical-align:middle;
+  margin-inline-end:.3em;padding:1px;border-radius:3px;background:#fff
+}
+.org-icon-wide{width:34px}
+.org-icon-institution{width:34px;height:34px;padding:2px;vertical-align:middle;margin-inline-end:7px}
+.meta-row .org-icon{margin-inline-end:5px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 6px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .tile .num{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1}
@@ -103,10 +111,10 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .hub-intro h2{margin:0;font-size:clamp(28px,4.4vw,49px);text-wrap:balance}
 .hub-intro p{margin:0;color:var(--muted);max-width:48ch}
 .hub-walkthrough{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-.steps{display:grid;grid-template-columns:repeat(var(--step-count,5),minmax(0,1fr));position:relative;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;border-bottom:1px solid var(--line)}
 .steps::after{
-  content:"";position:absolute;bottom:-1px;left:0;width:calc(100% / var(--step-count,5));height:3px;background:var(--accent);
-  transform:translateX(calc(var(--active-step,0)*100%));transition:transform 260ms cubic-bezier(.16,1,.3,1);pointer-events:none
+  content:"";position:absolute;bottom:-1px;left:0;width:20%;height:3px;background:var(--accent);
+  transform:translateX(calc(var(--hub-step,0)*100%));transition:transform 260ms cubic-bezier(.16,1,.3,1);pointer-events:none
 }
 .step-btn{
   display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:64px;padding:8px 2px;border:0;
@@ -178,9 +186,6 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .bar i{display:block;height:100%;background:var(--accent);width:0%}
 .lab-note{font-size:13.5px;color:var(--faint);margin-top:14px}
 /* Cases */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
-.filter-btn{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;min-height:40px}
-.filter-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .group-head{grid-column:1/-1;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:14px 0 0;font-family:"IBM Plex Mono",monospace;font-weight:600}
 .group-head:first-child{margin-top:0}
@@ -197,35 +202,124 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .case-metrics div:first-child{grid-column:1/-1}
 .case-metrics dd{margin:0;font:900 clamp(21px,2.7vw,34px)/1.1 "Libre Franklin",Helvetica,Arial,sans-serif;letter-spacing:-.025em}
 .case-metrics dt{margin-top:4px;color:var(--muted);font:600 13.5px/1.35 "Libre Franklin",Helvetica,Arial,sans-serif}
-.match-process{
-  grid-column:1/-1;--step-count:2;min-width:0;border:1px solid var(--line);
-  border-radius:var(--radius);background:var(--surface)
+.match-flow{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;
+  margin:0;padding:20px 0 0;list-style:none;border-top:1px solid var(--accent)
 }
-.case-feature .match-process-title{margin:0;padding:16px clamp(14px,2.5vw,24px);font-size:clamp(17px,2vw,22px);border-bottom:1px solid var(--line)}
-.match-process .step-btn{min-height:48px;padding:8px;border-radius:0;font-size:clamp(12px,2vw,15px)}
-.match-process :focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.match-panel:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.match-panel>div{min-width:0;padding:clamp(14px,2.5vw,24px)}
-.match-panel>div+div{background:var(--bg);border-inline-start:1px solid var(--line);border-end-end-radius:var(--radius)}
-.match-panel h5{font-size:15px;line-height:1.35;margin:0 0 8px}
-.match-panel dl{margin:0}
-.match-panel dl>div{padding:10px 0;border-bottom:1px solid var(--line)}
-.match-panel dl>div:first-child{border-top:1px solid var(--line)}
-.match-panel dt{font:700 13px/1.4 "Libre Franklin",sans-serif}
-.match-panel dd{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
-.match-panel .match-value{font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--ink)}
-.match-panel .match-note{max-width:52ch;margin:12px 0 0;font-size:14px}
-.match-note strong{color:var(--accent)}
-.match-panel mark{background:var(--accent-soft);color:var(--accent);padding:1px 3px;border-radius:3px}
-.match-stages{margin:0;padding-inline-start:24px;color:var(--muted)}
-.match-stages li{padding:8px 0 8px 8px;border-bottom:1px solid var(--line);font-size:15px}
-.match-stages li::marker{color:var(--accent);font:600 13px "IBM Plex Mono",monospace}
-.match-stages strong{display:block;color:var(--ink);font:700 13px/1.45 "Libre Franklin",sans-serif}
-.match-panel .match-gate{margin-top:14px;padding:10px 12px;border-radius:6px;background:var(--warn-bg);color:var(--ink)}
-.match-panel .match-gate strong{color:var(--warn)}
+.match-flow li{position:relative;min-width:0;padding:10px 2px 0}
+.match-flow li::before{
+  content:"";position:absolute;top:-21px;left:3px;width:9px;height:9px;
+  transform:translateY(-50%);border:2px solid var(--accent);border-radius:50%;background:var(--accent-soft)
+}
+.match-flow li:last-child::before{background:var(--accent)}
+.match-flow h4{margin:0 0 4px;font:800 14px/1.4 "Libre Franklin",sans-serif}
+.case-feature .match-flow p{margin:0;font-size:15px}
 @media (max-width:640px){
-  .match-panel:not([hidden]){grid-template-columns:1fr}
-  .match-panel>div+div{border-inline-start:0;border-top:1px solid var(--line);border-end-start-radius:var(--radius)}
+  .match-flow{grid-template-columns:1fr;gap:16px;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--accent);margin-left:5px}
+  .match-flow li{padding:0}
+  .match-flow li::before{top:6px;left:-21px;transform:none}
+}
+#work [hidden]{display:none}
+#work .work-heading{max-width:100%;text-align:center;margin:0 auto}
+.project-deck{max-width:1080px;margin:14px auto 0}
+.project-stage{
+  position:relative;isolation:isolate;height:474px;perspective:1080px;overflow:hidden;
+  touch-action:pan-y pinch-zoom;--project-offset:clamp(125px,24vw,285px)
+}
+#work .work-heading h2{font-size:clamp(33px,5.6vw,65px);text-wrap:balance;letter-spacing:-.035em}
+.project-face{
+  --slot-x:0px;--slot-z:0px;--slot-angle:0deg;
+  position:absolute;top:50%;left:50%;display:flex;flex-direction:column;min-width:0;
+  width:min(49%,525px);height:422px;border:1px solid var(--line);overflow:hidden;
+  border-radius:var(--radius);background:var(--surface);color:var(--ink);
+  transform:translate(-50%,-50%) translate3d(var(--slot-x),0,var(--slot-z)) rotateY(var(--slot-angle));
+  transition:transform 360ms cubic-bezier(.16,1,.3,1),opacity 240ms ease
+}
+.project-face[data-slot="current"]{z-index:2;border-color:var(--accent)}
+.project-face[data-slot="previous"],.project-face[data-slot="off-left"]{
+  --slot-x:calc(-1 * var(--project-offset));--slot-z:-125px;--slot-angle:34deg
+}
+.project-face[data-slot="next"],.project-face[data-slot="off-right"]{
+  --slot-x:var(--project-offset);--slot-z:-125px;--slot-angle:-34deg
+}
+.project-face[data-slot="off-left"]{--slot-x:calc(-1.55 * var(--project-offset))}
+.project-face[data-slot="off-right"]{--slot-x:calc(1.55 * var(--project-offset))}
+.project-face:not([data-slot="current"]){background:var(--surface2)}
+.project-face[data-slot^="off"]{opacity:0;pointer-events:none}
+.project-cover{display:block;width:100%;height:177px;flex:none;object-fit:cover;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.project-cover:not([src]){visibility:hidden}
+.project-face:not([data-slot="current"]) .project-cover{opacity:.78}
+.project-face-body{display:flex;flex:1;min-height:0;flex-direction:column;padding:17px clamp(18px,2.7vw,29px) 20px}
+.project-face[data-slot="previous"] .project-face-copy,.project-face[data-slot="next"] .project-face-copy{max-width:51%}
+.project-face[data-slot="next"] .project-face-copy{margin-left:auto;text-align:right}
+.project-face-status{color:var(--accent);font:700 11px/1.4 "Libre Franklin",sans-serif}
+.project-face h3{font-size:clamp(24px,3.25vw,36px);line-height:1.08;letter-spacing:-.032em;margin:7px 0 7px;text-wrap:balance}
+.project-face:not([data-slot="current"]) h3{font-size:clamp(15px,2vw,21px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.project-face-summary{margin:0;color:var(--muted);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.project-face-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px 13px}
+.project-face-outcome{margin:0;color:var(--ink);font:700 14px/1.35 "Libre Franklin",sans-serif}
+.project-face-action{color:var(--accent);font:700 13px/1.4 "Libre Franklin",sans-serif;white-space:nowrap}
+.project-face-action svg{width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.project-face[data-slot="current"]:hover .project-face-action{text-decoration:underline;text-underline-offset:3px}
+.project-face:not([data-slot="current"]) :is(.project-face-summary,.project-face-foot){visibility:hidden}
+.project-face-open{position:absolute;inset:0;width:100%;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.project-face:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.project-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0 auto 8px}
+.project-steppers{grid-column:2;display:flex;align-items:center;gap:6px}
+.project-arrow{display:grid;place-items:center;width:44px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--ink);cursor:pointer}
+.project-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.project-arrow:disabled{opacity:.45;cursor:default}
+.project-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.project-position{min-width:60px;text-align:center;color:var(--muted);font:500 13px/1.4 "IBM Plex Mono",monospace}
+.project-category{display:flex;align-items:center;gap:8px;justify-self:end;color:var(--muted);font:600 12px/1.4 "Libre Franklin",sans-serif}
+.project-category select{min-width:0;max-width:100%;padding:8px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;font:inherit}
+.project-controls :focus-visible,.case-dialog-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.project-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.case-dialog{
+  width:min(920px,calc(100% - 30px));max-height:calc(100dvh - 32px);padding:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)
+}
+.case-dialog[open]{display:flex;flex-direction:column}
+.case-dialog::backdrop{background:rgb(10 12 12 / .72)}
+html:has(.case-dialog[open]){overflow:hidden}
+.case-dialog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 17px;flex:none;border-bottom:1px solid var(--line)}
+.case-dialog-toolbar>span{color:var(--accent);font:700 13px/1.4 "Libre Franklin",sans-serif}
+.case-dialog-close{cursor:pointer}
+.case-dialog-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
+.case-dialog-figure{margin:0;background:var(--surface2)}
+.case-dialog-image{width:100%;height:clamp(145px,28vh,275px);display:block;object-fit:cover}
+.case-dialog-figure figcaption{padding:4px 17px;color:var(--muted);font:500 11px/1.4 "Libre Franklin",sans-serif}
+.case-dialog .case{padding:clamp(17px,4vw,34px);border:0;border-radius:0;background:var(--surface);gap:initial}
+.case-dialog .case-feature{gap:20px}
+.case-dialog .case h3{font-size:clamp(24px,4vw,40px);margin:0 0 10px;line-height:1.13}
+.case-dialog .case>p,.case-dialog .case-feature>div:first-child>p{font-size:16px}
+.case-dialog .case:not(.case-feature) .figs{margin-top:10px;padding:10px 0;border-top:1px solid var(--line)}
+.case-story{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--line)
+}
+.case-story h4{margin:0 0 8px;font:800 16px/1.4 "Libre Franklin",sans-serif}
+.case-story ul{color:var(--muted);padding-inline-start:18px;margin:10px 0 0;font-size:14.5px}
+.case-story li+li{margin-top:6px}
+.case-story li strong{color:var(--ink)}
+@media(max-width:750px){
+  .project-stage{height:390px;--project-offset:38px}
+  .project-face{width:calc(100% - 12px);max-width:490px;height:360px}
+  .project-cover{height:133px}
+  .project-face:not([data-slot="current"]){--slot-z:-15px;--slot-angle:0deg;opacity:0;visibility:hidden;pointer-events:none}
+  .project-controls{grid-template-columns:1fr;justify-items:center;gap:10px}
+  .project-steppers{grid-column:1}
+  .project-category{justify-self:center}
+  .panel .org-label{white-space:normal}
+}
+@media(max-width:640px){
+  .case-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+  .case-story{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:360px){
+  .project-stage{height:407px}
+  .project-face{height:378px}
+  .project-face-foot{flex-wrap:wrap}
 }
 .case:not(.case-feature) h3{font-size:17.5px;margin:10px 0 6px;letter-spacing:-.01em;line-height:1.3}
 .case p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.5}
@@ -250,12 +344,36 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .job ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px}
 .job li{margin:4px 0}
 .job li strong{color:var(--ink)}
+.company-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:16px}
+.company-heading .stack-logo{width:30px;height:30px}
+.company-heading>span,.company-role-heading>span{color:var(--muted);font:500 12px/1.4 "IBM Plex Mono",monospace}
+.company-heading>span{margin-inline-start:auto}
+.company-roles{list-style:none;margin:0 0 0 5px;padding:0 0 0 18px;border-inline-start:1px solid var(--line)}
+.company-roles>li{position:relative;margin:0;padding:0 0 17px}
+.company-roles>li:last-child{padding-bottom:0}
+.company-roles>li::before{
+  content:"";position:absolute;top:6px;inset-inline-start:-23px;width:9px;height:9px;
+  border:2px solid var(--accent);border-radius:50%;background:var(--bg)
+}
+.company-roles>li:first-child::before{background:var(--accent)}
+.company-role-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+.company-role-heading h4{margin:0;font:700 15px/1.45 "Libre Franklin",sans-serif}
+.company-roles p{margin:4px 0 0;max-width:68ch;color:var(--muted);font-size:15.5px}
+@media(max-width:640px){
+  .company-role-heading{flex-direction:column}
+}
 /* Skills */
 .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
 .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .skill-card h3{margin:0 0 10px;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface2);border-radius:8px;padding:7px 10px;color:var(--ink)}
+.chips span{
+  display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  background:var(--surface2);border-radius:8px;padding:7px 10px;color:var(--ink)
+}
+.stack-logo{width:25px;height:25px;flex:none;fill:currentColor}
+.stack-logo-wide{width:37px;object-fit:contain;background:#fff;border-radius:3px;padding:1px 2px}
+.stack-logo-langchain{background:#203347;border-radius:4px;padding:2px}
 /* Speaking / credentials */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
@@ -263,11 +381,6 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px}
 .panel li{margin:5px 0}
 .panel li strong{color:var(--ink)}
-.award{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:26px;margin-top:12px}
-.award .kicker{color:var(--accent)}
-:root[data-theme="dark"] .award{background:var(--surface2);color:var(--ink)}
-.award h3{margin:0 0 6px;font-size:22px}
-.award p{margin:0;opacity:.85;max-width:64ch}
 /* Contact */
 .contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin:26px 0 0;text-align:left}
 .contact h2{margin-bottom:8px}
@@ -327,11 +440,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <div>
         <p class="eyebrow">Production AI · Governed data · Bengaluru</p>
         <h1>Vineeth Kumar</h1>
-        <p class="role">Lead Data Scientist &amp; DI Labs Lead at DatAInfa</p>
+        <p class="role">Lead Data Scientist &amp; <span class="org-label"><img class="org-icon" src="assets/brands/di-labs.svg" alt="" width="18" height="18" decoding="async">DI Labs</span> Lead at <span class="org-label"><img class="org-icon" src="assets/brands/datainfa.png" alt="" width="18" height="18" decoding="async">DatAInfa</span></p>
         <p class="lede">I lead the <strong>Data Foundation Hub</strong> for governed master data. <strong>COSMO AI runs inside the Hub</strong>, it is not the Hub itself. I am the AI lead for all <strong>12 DI Labs AI engagements</strong>. I designed the Hub architecture, I own its product direction, and I build its models as lead developer in a 4-member team. <strong>AI suggests, people decide</strong>, and every change traces back to its source.</p>
 
         <div class="meta-row">
-          <span>Production LLM systems</span><span>Multi-agent &amp; RAG</span><span>Data governance &amp; MDM</span><span>Healthcare ML, NHS</span><span>Ex-Informatica</span><span>MSc Leeds, Distinction</span>
+          <span>Production LLM systems</span><span>Multi-agent &amp; RAG</span><span>Data governance &amp; MDM</span><span><img class="org-icon org-icon-wide" src="assets/brands/nhs.png" alt="" width="27" height="18" decoding="async">Healthcare ML, NHS</span><span><img class="org-icon" src="assets/brands/informatics.svg" alt="" width="18" height="18" decoding="async">Ex-Informatica</span><span><img class="org-icon" src="assets/brands/leeds.png" alt="" width="18" height="18" decoding="async">MSc Leeds, Distinction</span>
         </div>
         <div class="cta-row">
           <a class="btn" href="https://www.linkedin.com/in/vvineethkumar/" target="_blank" rel="noopener">Connect on LinkedIn</a>
@@ -349,7 +462,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <div class="tile"><div class="num"><span class="stat-counter"><span class="stat-final">1,000,000</span></span></div><div class="lbl">Material records in a single Hub run</div><div class="sub">0 lost or failed, 13M+ attributes, completed in 3 hours.</div></div>
       <div class="tile"><div class="num"><span class="stat-counter"><span class="stat-final">90,000</span></span></div><div class="lbl">Auto-matched in production</div><div class="sub">Of 100,000 records assessed by Hybrid Entity Matching, 10,000 were routed to stewards.</div></div>
       <div class="tile"><div class="num">7 in 10</div><div class="lbl">Auto-classified into 27 categories</div><div class="sub">In the Hub run, COSMO AI classified 7 in 10 records into 27 categories. The other 3 in 10 went to a steward.</div></div>
-      <div class="tile"><div class="num">12</div><div class="lbl">DI Labs AI engagements led</div><div class="sub">All 12 implemented: 1 in production, 2 deployed, 9 delivered. Plus 10+ accelerators and 40+ whitepapers at DI Labs.</div></div>
+      <div class="tile"><div class="num">12</div><div class="lbl"><span class="org-label"><img class="org-icon" src="assets/brands/di-labs.svg" alt="" width="18" height="18" decoding="async" loading="lazy">DI Labs</span> AI engagements led</div><div class="sub">All 12 implemented: 1 in production, 2 deployed, 9 delivered. Plus 10+ accelerators and 40+ whitepapers at DI Labs.</div></div>
     </div>
   </div>
 </header>
@@ -362,7 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <p>Follow one material record from a raw SAP extract to a publishable record. COSMO AI proposes changes inside the Hub, stewards approve them, and the source stays attached.</p>
     </div>
     <div class="hub-walkthrough">
-      <div class="steps" role="tablist" aria-label="Hub stages" data-stage-tabs>
+      <div class="steps" role="tablist" aria-label="Hub stages">
         <button class="step-btn" id="hub-tab-1" type="button" role="tab" aria-controls="hub-panel-1" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span>Connect</button>
         <button class="step-btn" id="hub-tab-2" type="button" role="tab" aria-controls="hub-panel-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Profile</button>
         <button class="step-btn" id="hub-tab-3" type="button" role="tab" aria-controls="hub-panel-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Cleanse</button>
@@ -441,7 +554,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
         </figure>
       </div>
     </div>
-    <p class="hub-link"><a href="https://di-labs.datainfa.com/data-foundation-hub/" target="_blank" rel="noopener">See the Data Foundation Hub at DI Labs</a></p>
+    <p class="hub-link"><a href="https://di-labs.datainfa.com/data-foundation-hub/" target="_blank" rel="noopener">See the Data Foundation Hub at <span class="org-label"><img class="org-icon" src="assets/brands/di-labs.svg" alt="" width="18" height="18" decoding="async" loading="lazy">DI Labs</span></a></p>
     <div class="tiles" style="margin-top:16px">
       <div class="tile"><div class="num">Resume</div><div class="lbl">Checkpoint recovery</div><div class="sub">The Hub resumed from its last checkpoint after the run was interrupted.</div></div>
       <div class="tile"><div class="num">95%</div><div class="lbl">Audit success</div><div class="sub">Steward decisions matched the audit outcome.</div></div>
@@ -452,7 +565,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     <h3 id="cosmo-process-title">Process architecture</h3>
     <p class="process-intro">Follow enterprise data through COSMO AI, from source information to harmonized proposals for downstream platforms.</p>
     <p class="process-intro small">The diagram describes the broader product architecture, including platform connections, deployment options and intended benefits.</p>
-    <div class="cv-scene" data-paused="false"><div class="cv-toolbar"><span>Process architecture</span><div><button class="cv-expand" disabled="" type="button">Expand diagram <span aria-hidden="true">↗</span></button></div></div><div aria-label="COSMO AI architecture diagram" class="cv-viewport" role="region" tabindex="0"><svg aria-labelledby="cosmo-landscape-title cosmo-landscape-description" font-family="Poppins, Arial, sans-serif" height="880" role="img" viewbox="0 0 1600 880" width="1600" xmlns="http://www.w3.org/2000/svg"><title id="cosmo-landscape-title">COSMO AI process architecture</title><desc id="cosmo-landscape-description">Read left to right: four data source groups feed five COSMO AI processing stages, followed by data management platforms, business users and intended analytics and AI benefits. Complete descriptions are available below the diagram.</desc><rect fill="#f6f2ec" height="880" rx="0" stroke="#f6f2ec" width="1600" x="0" y="0"></rect><text fill="#302922" font-size="31" font-weight="600" x="30" y="47"><tspan dy="0" x="30">COSMO AI</tspan></text><text fill="#574d43" font-size="16" font-weight="400" x="244" y="45"><tspan dy="0" x="244">The Enterprise Data Harmonization Accelerator</tspan></text><text fill="#75685b" font-size="14" font-weight="400" x="30" y="76"><tspan dy="0" x="30">An AI-powered accelerator for Data Management Platforms to harmonize, enrich and prepare enterprise data.</tspan></text><rect fill="#fff" height="65" rx="9" stroke="#d6cabe" width="373" x="30" y="102"></rect><rect fill="#76583f" height="32" rx="8" stroke="#76583f" width="32" x="42" y="117"></rect><text fill="#fff" font-size="12" font-weight="500" x="50" y="138"><tspan dy="0" x="50">01</tspan></text><text fill="#76583f" font-size="16" font-weight="500" x="86" y="129"><tspan dy="0" x="86">Ingest</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="86" y="151"><tspan dy="0" x="86">Connect to diverse sources</tspan></text><rect fill="#fff" height="65" rx="9" stroke="#d6cabe" width="373" x="419" y="102"></rect><rect fill="#6b6254" height="32" rx="8" stroke="#6b6254" width="32" x="431" y="117"></rect><text fill="#fff" font-size="12" font-weight="500" x="439" y="138"><tspan dy="0" x="439">02</tspan></text><text fill="#6b6254" font-size="16" font-weight="500" x="475" y="129"><tspan dy="0" x="475">Understand</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="475" y="151"><tspan dy="0" x="475">Profile, classify, enrich</tspan></text><rect fill="#fff" height="65" rx="9" stroke="#d6cabe" width="373" x="808" y="102"></rect><rect fill="#95643d" height="32" rx="8" stroke="#95643d" width="32" x="820" y="117"></rect><text fill="#fff" font-size="12" font-weight="500" x="828" y="138"><tspan dy="0" x="828">03</tspan></text><text fill="#95643d" font-size="16" font-weight="500" x="864" y="129"><tspan dy="0" x="864">Harmonize</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="864" y="151"><tspan dy="0" x="864">Standardize, validate, map</tspan></text><rect fill="#fff" height="65" rx="9" stroke="#d6cabe" width="373" x="1197" y="102"></rect><rect fill="#79534a" height="32" rx="8" stroke="#79534a" width="32" x="1209" y="117"></rect><text fill="#fff" font-size="12" font-weight="500" x="1217" y="138"><tspan dy="0" x="1217">04</tspan></text><text fill="#79534a" font-size="16" font-weight="500" x="1253" y="129"><tspan dy="0" x="1253">Accelerate</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="1253" y="151"><tspan dy="0" x="1253">Prepare for Data Management Platforms</tspan></text><rect fill="#fff" height="530" rx="12" stroke="#d6cabe" width="280" x="30" y="191"></rect><rect fill="#e9e1d8" height="530" rx="12" stroke="#d6cabe" width="684" x="344" y="191"></rect><rect fill="#fff" height="530" rx="12" stroke="#d6cabe" width="246" x="1062" y="191"></rect><rect fill="#fff" height="224" rx="12" stroke="#d6cabe" width="228" x="1342" y="191"></rect><rect fill="#fff" height="286" rx="12" stroke="#d6cabe" width="228" x="1342" y="435"></rect><text fill="#302922" font-size="17" font-weight="500" x="48" y="221"><tspan dy="0" x="48">Data Sources</tspan></text><text fill="#302922" font-size="14" font-weight="500" x="48" y="251"><tspan dy="0" x="48">Enterprise Systems</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="48" y="274"><tspan dy="0" x="48">Source system, CRM, HCM, ITSM etc.</tspan></text><image height="27" href="assets/cosmo-architecture/diagram-6339766a6cb1.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="285"/><title>SAP</title><image height="27" href="assets/cosmo-architecture/diagram-bafdcccf175f.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="285"/><title>Oracle</title><image height="27" href="assets/cosmo-architecture/diagram-2a47f0f8ab20.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="285"/><title>Microsoft</title><image height="27" href="assets/cosmo-architecture/diagram-b5e744378a38.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="319"/><title>Salesforce</title><image height="27" href="assets/cosmo-architecture/diagram-768fb53534e1.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="319"/><title>ServiceNow</title><image height="27" href="assets/cosmo-architecture/diagram-87080cc091d4.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="319"/><title>Workday</title><text fill="#75685b" font-size="10" font-weight="400" x="48" y="363"><tspan dy="0" x="48">and more</tspan></text><path d="M48 371H292" stroke="#e6ddd2"></path><text fill="#302922" font-size="14" font-weight="500" x="48" y="389"><tspan dy="0" x="48">Files &amp; Documents</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="48" y="413"><tspan dy="0" x="48">Excel, PDF, JSON, XML, etc.</tspan></text><path d="M48 453H292" stroke="#e6ddd2"></path><text fill="#302922" font-size="14" font-weight="500" x="48" y="471"><tspan dy="0" x="48">Databases</tspan></text><text fill="#75685b" font-size="10" font-weight="400" x="48" y="494"><tspan dy="0" x="48">SQL Server, Oracle, MySQL, PostgreSQL,</tspan><tspan dy="15" x="48">MongoDB, Snowflake, etc.</tspan></text><image height="28" href="assets/cosmo-architecture/diagram-03e2214f3410.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="526"/><title>SQL Server</title><image height="28" href="assets/cosmo-architecture/diagram-bafdcccf175f.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="526"/><title>Oracle</title><image height="28" href="assets/cosmo-architecture/diagram-92d65c0651a1.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="526"/><title>MySQL</title><image height="28" href="assets/cosmo-architecture/diagram-3f89702f29dd.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="560"/><title>PostgreSQL</title><image height="28" href="assets/cosmo-architecture/diagram-8fc4c204dce9.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="560"/><title>MongoDB</title><image height="28" href="assets/cosmo-architecture/diagram-d3eca79a0ee8.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="560"/><title>Snowflake</title><text fill="#75685b" font-size="10" font-weight="400" x="48" y="604"><tspan dy="0" x="48">and more</tspan></text><path d="M48 609H292" stroke="#e6ddd2"></path><text fill="#302922" font-size="14" font-weight="500" x="48" y="627"><tspan dy="0" x="48">APIs &amp; Applications</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="48" y="651"><tspan dy="0" x="48">REST APIs, Cloud Applications,</tspan><tspan dy="19" x="48">Third-party systems, etc.</tspan></text><text fill="#75685b" font-size="9" font-weight="400" x="48" y="701"><tspan dy="0" x="48">Structured / Semi-structured / Unstructured</tspan></text><path d="M310 456H344" fill="none" stroke="#baa58f" stroke-width="1.5"></path><path class="cd-signal" d="M310 456H344" fill="none" stroke="#977451" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M335 451 L341 456 L335 461" fill="none" stroke="#977451" stroke-width="1.5"></path><text fill="#302922" font-size="25" font-weight="500" x="367" y="224"><tspan dy="0" x="367">COSMO AI</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="367" y="250"><tspan dy="0" x="367">The Enterprise Data Harmonization Accelerator</tspan></text><rect fill="#faf7f2" height="225" rx="8" stroke="#d6cabe" width="124" x="365" y="275"></rect><rect fill="#76583f" height="25" rx="6" stroke="#76583f" width="25" x="375" y="288"></rect><text fill="#fff" font-size="11" font-weight="500" x="382" y="305"><tspan dy="0" x="382">1</tspan></text><text fill="#302922" font-size="12" font-weight="500" x="375" y="339"><tspan dy="0" x="375">Ingest &amp; Parse</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="375" y="408"><tspan dy="0" x="375">Multi-format</tspan><tspan dy="17" x="375">ingestion and</tspan><tspan dy="17" x="375">automated</tspan><tspan dy="17" x="375">parsing</tspan></text><path d="M487 380 L493 385 L487 390" fill="none" stroke="#977451" stroke-width="1.5"></path><rect fill="#faf7f2" height="225" rx="8" stroke="#d6cabe" width="124" x="494" y="275"></rect><rect fill="#6b6254" height="25" rx="6" stroke="#6b6254" width="25" x="504" y="288"></rect><text fill="#fff" font-size="11" font-weight="500" x="511" y="305"><tspan dy="0" x="511">2</tspan></text><text fill="#302922" font-size="12" font-weight="500" x="504" y="339"><tspan dy="0" x="504">Profile &amp;</tspan><tspan dy="18" x="504">Understand</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="504" y="408"><tspan dy="0" x="504">Data profiling,</tspan><tspan dy="17" x="504">classification and</tspan><tspan dy="17" x="504">quality</tspan><tspan dy="17" x="504">assessment</tspan></text><path d="M616 380 L622 385 L616 390" fill="none" stroke="#977451" stroke-width="1.5"></path><rect fill="#faf7f2" height="225" rx="8" stroke="#d6cabe" width="124" x="623" y="275"></rect><rect fill="#95643d" height="25" rx="6" stroke="#95643d" width="25" x="633" y="288"></rect><text fill="#fff" font-size="11" font-weight="500" x="640" y="305"><tspan dy="0" x="640">3</tspan></text><text fill="#302922" font-size="12" font-weight="500" x="633" y="339"><tspan dy="0" x="633">Enrich with AI</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="633" y="408"><tspan dy="0" x="633">Attribute</tspan><tspan dy="17" x="633">enrichment using</tspan><tspan dy="17" x="633">LLMs and external</tspan><tspan dy="17" x="633">knowledge</tspan></text><path d="M745 380 L751 385 L745 390" fill="none" stroke="#977451" stroke-width="1.5"></path><rect fill="#faf7f2" height="225" rx="8" stroke="#d6cabe" width="124" x="752" y="275"></rect><rect fill="#806746" height="25" rx="6" stroke="#806746" width="25" x="762" y="288"></rect><text fill="#fff" font-size="11" font-weight="500" x="769" y="305"><tspan dy="0" x="769">4</tspan></text><text fill="#302922" font-size="12" font-weight="500" x="762" y="339"><tspan dy="0" x="762">Canonical</tspan><tspan dy="18" x="762">Mapping</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="762" y="408"><tspan dy="0" x="762">Map to target</tspan><tspan dy="17" x="762">data models,</tspan><tspan dy="17" x="762">standardize and</tspan><tspan dy="17" x="762">validate</tspan></text><path d="M874 380 L880 385 L874 390" fill="none" stroke="#977451" stroke-width="1.5"></path><rect fill="#faf7f2" height="225" rx="8" stroke="#d6cabe" width="124" x="881" y="275"></rect><rect fill="#79534a" height="25" rx="6" stroke="#79534a" width="25" x="891" y="288"></rect><text fill="#fff" font-size="11" font-weight="500" x="898" y="305"><tspan dy="0" x="898">5</tspan></text><text fill="#302922" font-size="12" font-weight="500" x="891" y="339"><tspan dy="0" x="891">Publish to Data</tspan><tspan dy="18" x="891">Management</tspan><tspan dy="18" x="891">Platforms</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="891" y="408"><tspan dy="0" x="891">Generate curated,</tspan><tspan dy="17" x="891">Data</tspan><tspan dy="17" x="891">Management</tspan><tspan dy="17" x="891">Platform-ready</tspan><tspan dy="17" x="891">data with lineage</tspan><tspan dy="17" x="891">and audit</tspan></text><text fill="#70543b" font-size="10" font-weight="500" x="367" y="535"><tspan dy="0" x="367">CAPABILITIES ACROSS THE PROCESS</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="366" y="550"></rect><circle cx="380" cy="570" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="391" y="573"><tspan dy="0" x="391">Data Quality &amp; Validation</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="582" y="550"></rect><circle cx="596" cy="570" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="607" y="573"><tspan dy="0" x="607">Duplicate Detection</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="798" y="550"></rect><circle cx="812" cy="570" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="823" y="573"><tspan dy="0" x="823">Business Rules &amp;</tspan><tspan dy="18" x="823">Standardization</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="366" y="618"></rect><circle cx="380" cy="638" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="391" y="641"><tspan dy="0" x="391">Canonical Model &amp;</tspan><tspan dy="18" x="391">Reference Data</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="582" y="618"></rect><circle cx="596" cy="638" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="607" y="641"><tspan dy="0" x="607">Hierarchy Management</tspan></text><rect fill="#f6f2ec" height="55" rx="7" stroke="#d6cabe" width="205" x="798" y="618"></rect><circle cx="812" cy="638" fill="#977451" r="3"></circle><text fill="#574d43" font-size="12" font-weight="400" x="823" y="641"><tspan dy="0" x="823">Explainability &amp; Audit</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="367" y="704"><tspan dy="0" x="367">Standardized, harmonized, enriched · lineage and audit</tspan></text><path d="M1028 456H1062" fill="none" stroke="#baa58f" stroke-width="1.5"></path><path class="cd-signal" d="M1028 456H1062" fill="none" stroke="#977451" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M1053 451 L1059 456 L1053 461" fill="none" stroke="#977451" stroke-width="1.5"></path><text fill="#302922" font-size="17" font-weight="500" x="1080" y="222"><tspan dy="0" x="1080">Data Management</tspan><tspan dy="24" x="1080">Platforms</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="1080" y="283"><tspan dy="0" x="1080">High-quality, AI-enriched data for</tspan><tspan dy="18" x="1080">downstream applications.</tspan></text><rect fill="#faf7f2" height="65" rx="7" stroke="#ded2c3" width="210" x="1080" y="337"></rect><rect fill="#95643d" height="65" rx="1" stroke="#95643d" width="4" x="1080" y="337"></rect><text fill="#95643d" font-size="14" font-weight="500" x="1094" y="362"><tspan dy="0" x="1094">Customer 360</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="1094" y="384"><tspan dy="0" x="1094">Unified customer data</tspan></text><rect fill="#faf7f2" height="65" rx="7" stroke="#ded2c3" width="210" x="1080" y="416"></rect><rect fill="#76583f" height="65" rx="1" stroke="#76583f" width="4" x="1080" y="416"></rect><text fill="#76583f" font-size="14" font-weight="500" x="1094" y="441"><tspan dy="0" x="1094">Product 360</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="1094" y="463"><tspan dy="0" x="1094">Consistent product data</tspan></text><rect fill="#faf7f2" height="65" rx="7" stroke="#ded2c3" width="210" x="1080" y="495"></rect><rect fill="#6b6254" height="65" rx="1" stroke="#6b6254" width="4" x="1080" y="495"></rect><text fill="#6b6254" font-size="14" font-weight="500" x="1094" y="520"><tspan dy="0" x="1094">Location 360</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="1094" y="542"><tspan dy="0" x="1094">Standardized location data</tspan></text><rect fill="#faf7f2" height="65" rx="7" stroke="#ded2c3" width="210" x="1080" y="574"></rect><rect fill="#79534a" height="65" rx="1" stroke="#79534a" width="4" x="1080" y="574"></rect><text fill="#79534a" font-size="14" font-weight="500" x="1094" y="599"><tspan dy="0" x="1094">Supplier 360</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="1094" y="621"><tspan dy="0" x="1094">Trusted supplier data</tspan></text><text fill="#75685b" font-size="10" font-weight="400" x="1080" y="680"><tspan dy="0" x="1080">And more downstream applications.</tspan></text><text fill="#70543b" font-size="11" font-weight="500" x="1080" y="702"><tspan dy="0" x="1080">Platform-ready data</tspan></text><path d="M1308 456H1325V303H1342 M1325 456V577H1342" fill="none" stroke="#baa58f" stroke-width="1.5"></path><path class="cd-signal" d="M1308 456H1325V303H1342 M1325 456V577H1342" fill="none" stroke="#977451" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M1333 298 L1339 303 L1333 308" fill="none" stroke="#977451" stroke-width="1.5"></path><path d="M1333 572 L1339 577 L1333 582" fill="none" stroke="#977451" stroke-width="1.5"></path><text fill="#302922" font-size="16" font-weight="500" x="1360" y="222"><tspan dy="0" x="1360">Business Users</tspan></text><circle cx="1365" cy="250" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="254"><tspan dy="0" x="1378">Data Stewards</tspan></text><circle cx="1365" cy="280" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="284"><tspan dy="0" x="1378">Data Engineers</tspan></text><circle cx="1365" cy="310" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="314"><tspan dy="0" x="1378">Business Analysts</tspan></text><circle cx="1365" cy="340" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="344"><tspan dy="0" x="1378">Data Consumers</tspan></text><circle cx="1365" cy="370" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="374"><tspan dy="0" x="1378">Executives</tspan></text><text fill="#302922" font-size="16" font-weight="500" x="1360" y="465"><tspan dy="0" x="1360">Trusted Data for</tspan><tspan dy="24" x="1360">Analytics &amp; AI</tspan></text><text fill="#75685b" font-size="11" font-weight="400" x="1360" y="510"><tspan dy="0" x="1360">Intended benefits</tspan></text><circle cx="1365" cy="536" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="540"><tspan dy="0" x="1378">Better Business Decisions</tspan></text><circle cx="1365" cy="566" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="570"><tspan dy="0" x="1378">Operational Efficiency</tspan></text><circle cx="1365" cy="596" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="600"><tspan dy="0" x="1378">Innovation at Scale</tspan></text><circle cx="1365" cy="626" fill="#977451" r="3"></circle><text fill="#574d43" font-size="13" font-weight="400" x="1378" y="630"><tspan dy="0" x="1378">Sovereign Infrastructure</tspan></text><rect fill="#e9e1d8" height="91" rx="10" stroke="#d6cabe" width="1540" x="30" y="746"></rect><text fill="#574d43" font-size="14" font-weight="500" x="49" y="774"><tspan dy="0" x="49">On-Premises</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="49" y="798"><tspan dy="0" x="49">Customer Environment</tspan></text><path d="M414 764V819" stroke="#cbbba8"></path><text fill="#574d43" font-size="14" font-weight="500" x="434" y="774"><tspan dy="0" x="434">Cloud</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="434" y="798"><tspan dy="0" x="434">AWS / Azure / GCP / OCI / Huawei etc.</tspan></text><path d="M799 764V819" stroke="#cbbba8"></path><text fill="#574d43" font-size="14" font-weight="500" x="819" y="774"><tspan dy="0" x="819">Security &amp; Access Control</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="819" y="798"><tspan dy="0" x="819">SSO, RBAC, Encryption in Transit &amp; at Rest</tspan></text><path d="M1184 764V819" stroke="#cbbba8"></path><text fill="#574d43" font-size="14" font-weight="500" x="1204" y="774"><tspan dy="0" x="1204">Scalable &amp; Modular</tspan></text><text fill="#75685b" font-size="12" font-weight="400" x="1204" y="798"><tspan dy="0" x="1204">Deploy as per business needs</tspan></text><text fill="#574d43" font-size="11" font-weight="500" x="30" y="862"><tspan dy="0" x="30">COSMO AI × DATA MANAGEMENT PLATFORMS</tspan></text><text fill="#574d43" font-size="11" font-weight="400" x="1294" y="862"><tspan dy="0" x="1294">Accelerate · Integrate · Innovate</tspan></text></svg></div><p class="cv-reading-note">Read left to right. Expand to inspect the details.</p><dialog aria-label="Expanded COSMO AI architecture" class="cv-dialog"><div class="cv-dialog-bar"><strong>COSMO AI architecture</strong><div><button aria-label="Zoom out" data-cv-zoom="out" type="button">−</button><button data-cv-zoom="fit" type="button">Fit</button><button aria-label="Zoom in" data-cv-zoom="in" type="button">+</button><button autofocus="" data-cv-close="" type="button">Close</button></div></div><div class="cv-dialog-body"></div></dialog></div><details class="cp-full-architecture"><summary>Explore the complete architecture</summary><figure aria-describedby="cosmo-diagram-caption" aria-labelledby="cosmo-diagram-title">
+    <div class="cv-scene" data-paused="false"><div aria-label="COSMO AI architecture diagram" class="cv-viewport" role="region" tabindex="0"><svg aria-labelledby="cosmo-landscape-title cosmo-landscape-description" font-family="Poppins, Arial, sans-serif" height="880" role="img" viewbox="0 0 1600 880" width="1600" xmlns="http://www.w3.org/2000/svg"><title id="cosmo-landscape-title">COSMO AI process architecture</title><desc id="cosmo-landscape-description">Read left to right: four data source groups feed five COSMO AI processing stages, followed by data management platforms, business users and intended analytics and AI benefits. Complete descriptions are available below the diagram.</desc><rect fill="var(--cp-canvas)" height="880" rx="0" stroke="var(--cp-canvas)" width="1600" x="0" y="0"></rect><text fill="var(--cp-ink)" font-size="31" font-weight="600" x="30" y="47"><tspan dy="0" x="30">COSMO AI</tspan></text><text fill="var(--cp-copy)" font-size="16" font-weight="400" x="244" y="45"><tspan dy="0" x="244">The Enterprise Data Harmonization Accelerator</tspan></text><text fill="var(--cp-subtle)" font-size="14" font-weight="400" x="30" y="76"><tspan dy="0" x="30">An AI-powered accelerator for Data Management Platforms to harmonize, enrich and prepare enterprise data.</tspan></text><rect fill="var(--cp-card)" height="65" rx="9" stroke="var(--cp-rule)" width="373" x="30" y="102"></rect><rect fill="var(--cp-badge-ingest)" height="32" rx="8" stroke="var(--cp-badge-ingest)" width="32" x="42" y="117"></rect><text fill="var(--cp-badge-ink)" font-size="12" font-weight="500" x="50" y="138"><tspan dy="0" x="50">01</tspan></text><text fill="var(--cp-label-ingest)" font-size="16" font-weight="500" x="86" y="129"><tspan dy="0" x="86">Ingest</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="86" y="151"><tspan dy="0" x="86">Connect to diverse sources</tspan></text><rect fill="var(--cp-card)" height="65" rx="9" stroke="var(--cp-rule)" width="373" x="419" y="102"></rect><rect fill="var(--cp-badge-profile)" height="32" rx="8" stroke="var(--cp-badge-profile)" width="32" x="431" y="117"></rect><text fill="var(--cp-badge-ink)" font-size="12" font-weight="500" x="439" y="138"><tspan dy="0" x="439">02</tspan></text><text fill="var(--cp-label-profile)" font-size="16" font-weight="500" x="475" y="129"><tspan dy="0" x="475">Understand</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="475" y="151"><tspan dy="0" x="475">Profile, classify, enrich</tspan></text><rect fill="var(--cp-card)" height="65" rx="9" stroke="var(--cp-rule)" width="373" x="808" y="102"></rect><rect fill="var(--cp-badge-harmonize)" height="32" rx="8" stroke="var(--cp-badge-harmonize)" width="32" x="820" y="117"></rect><text fill="var(--cp-badge-ink)" font-size="12" font-weight="500" x="828" y="138"><tspan dy="0" x="828">03</tspan></text><text fill="var(--cp-label-harmonize)" font-size="16" font-weight="500" x="864" y="129"><tspan dy="0" x="864">Harmonize</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="864" y="151"><tspan dy="0" x="864">Standardize, validate, map</tspan></text><rect fill="var(--cp-card)" height="65" rx="9" stroke="var(--cp-rule)" width="373" x="1197" y="102"></rect><rect fill="var(--cp-badge-publish)" height="32" rx="8" stroke="var(--cp-badge-publish)" width="32" x="1209" y="117"></rect><text fill="var(--cp-badge-ink)" font-size="12" font-weight="500" x="1217" y="138"><tspan dy="0" x="1217">04</tspan></text><text fill="var(--cp-label-publish)" font-size="16" font-weight="500" x="1253" y="129"><tspan dy="0" x="1253">Accelerate</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="1253" y="151"><tspan dy="0" x="1253">Prepare for Data Management Platforms</tspan></text><rect fill="var(--cp-card)" height="530" rx="12" stroke="var(--cp-rule)" width="280" x="30" y="191"></rect><rect fill="var(--cp-panel)" height="530" rx="12" stroke="var(--cp-rule)" width="684" x="344" y="191"></rect><rect fill="var(--cp-card)" height="530" rx="12" stroke="var(--cp-rule)" width="246" x="1062" y="191"></rect><rect fill="var(--cp-card)" height="224" rx="12" stroke="var(--cp-rule)" width="228" x="1342" y="191"></rect><rect fill="var(--cp-card)" height="286" rx="12" stroke="var(--cp-rule)" width="228" x="1342" y="435"></rect><text fill="var(--cp-ink)" font-size="17" font-weight="500" x="48" y="221"><tspan dy="0" x="48">Data Sources</tspan></text><text fill="var(--cp-ink)" font-size="14" font-weight="500" x="48" y="251"><tspan dy="0" x="48">Enterprise Systems</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="48" y="274"><tspan dy="0" x="48">Source system, CRM, HCM, ITSM etc.</tspan></text><rect class="cv-logo-plate" height="27" width="76" x="48" y="285" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-6339766a6cb1.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="285"/><title>SAP</title><rect class="cv-logo-plate" height="27" width="76" x="131" y="285" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-bafdcccf175f.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="285"/><title>Oracle</title><rect class="cv-logo-plate" height="27" width="76" x="214" y="285" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-2a47f0f8ab20.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="285"/><title>Microsoft</title><rect class="cv-logo-plate" height="27" width="76" x="48" y="319" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-b5e744378a38.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="319"/><title>Salesforce</title><rect class="cv-logo-plate" height="27" width="76" x="131" y="319" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-768fb53534e1.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="319"/><title>ServiceNow</title><rect class="cv-logo-plate" height="27" width="76" x="214" y="319" rx="4"/><image height="27" href="assets/cosmo-architecture/diagram-87080cc091d4.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="319"/><title>Workday</title><text fill="var(--cp-subtle)" font-size="10" font-weight="400" x="48" y="363"><tspan dy="0" x="48">and more</tspan></text><path d="M48 371H292" stroke="var(--cp-soft-rule)"></path><text fill="var(--cp-ink)" font-size="14" font-weight="500" x="48" y="389"><tspan dy="0" x="48">Files &amp; Documents</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="48" y="413"><tspan dy="0" x="48">Excel, PDF, JSON, XML, etc.</tspan></text><path d="M48 453H292" stroke="var(--cp-soft-rule)"></path><text fill="var(--cp-ink)" font-size="14" font-weight="500" x="48" y="471"><tspan dy="0" x="48">Databases</tspan></text><text fill="var(--cp-subtle)" font-size="10" font-weight="400" x="48" y="494"><tspan dy="0" x="48">SQL Server, Oracle, MySQL, PostgreSQL,</tspan><tspan dy="15" x="48">MongoDB, Snowflake, etc.</tspan></text><rect class="cv-logo-plate" height="28" width="76" x="48" y="526" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-03e2214f3410.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="526"/><title>SQL Server</title><rect class="cv-logo-plate" height="28" width="76" x="131" y="526" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-bafdcccf175f.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="526"/><title>Oracle</title><rect class="cv-logo-plate" height="28" width="76" x="214" y="526" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-92d65c0651a1.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="526"/><title>MySQL</title><rect class="cv-logo-plate" height="28" width="76" x="48" y="560" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-3f89702f29dd.png" preserveaspectratio="xMidYMid meet" width="76" x="48" y="560"/><title>PostgreSQL</title><rect class="cv-logo-plate" height="28" width="76" x="131" y="560" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-8fc4c204dce9.png" preserveaspectratio="xMidYMid meet" width="76" x="131" y="560"/><title>MongoDB</title><rect class="cv-logo-plate" height="28" width="76" x="214" y="560" rx="4"/><image height="28" href="assets/cosmo-architecture/diagram-d3eca79a0ee8.png" preserveaspectratio="xMidYMid meet" width="76" x="214" y="560"/><title>Snowflake</title><text fill="var(--cp-subtle)" font-size="10" font-weight="400" x="48" y="604"><tspan dy="0" x="48">and more</tspan></text><path d="M48 609H292" stroke="var(--cp-soft-rule)"></path><text fill="var(--cp-ink)" font-size="14" font-weight="500" x="48" y="627"><tspan dy="0" x="48">APIs &amp; Applications</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="48" y="651"><tspan dy="0" x="48">REST APIs, Cloud Applications,</tspan><tspan dy="19" x="48">Third-party systems, etc.</tspan></text><text fill="var(--cp-subtle)" font-size="9" font-weight="400" x="48" y="701"><tspan dy="0" x="48">Structured / Semi-structured / Unstructured</tspan></text><path d="M310 456H344" fill="none" stroke="var(--cp-connector)" stroke-width="1.5"></path><path class="cd-signal" d="M310 456H344" fill="none" stroke="var(--cp-signal)" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M335 451 L341 456 L335 461" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><text fill="var(--cp-ink)" font-size="25" font-weight="500" x="367" y="224"><tspan dy="0" x="367">COSMO AI</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="367" y="250"><tspan dy="0" x="367">The Enterprise Data Harmonization Accelerator</tspan></text><rect fill="var(--cp-paper)" height="225" rx="8" stroke="var(--cp-rule)" width="124" x="365" y="275"></rect><rect fill="var(--cp-badge-ingest)" height="25" rx="6" stroke="var(--cp-badge-ingest)" width="25" x="375" y="288"></rect><text fill="var(--cp-badge-ink)" font-size="11" font-weight="500" x="382" y="305"><tspan dy="0" x="382">1</tspan></text><text fill="var(--cp-ink)" font-size="12" font-weight="500" x="375" y="339"><tspan dy="0" x="375">Ingest &amp; Parse</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="375" y="408"><tspan dy="0" x="375">Multi-format</tspan><tspan dy="17" x="375">ingestion and</tspan><tspan dy="17" x="375">automated</tspan><tspan dy="17" x="375">parsing</tspan></text><path d="M487 380 L493 385 L487 390" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><rect fill="var(--cp-paper)" height="225" rx="8" stroke="var(--cp-rule)" width="124" x="494" y="275"></rect><rect fill="var(--cp-badge-profile)" height="25" rx="6" stroke="var(--cp-badge-profile)" width="25" x="504" y="288"></rect><text fill="var(--cp-badge-ink)" font-size="11" font-weight="500" x="511" y="305"><tspan dy="0" x="511">2</tspan></text><text fill="var(--cp-ink)" font-size="12" font-weight="500" x="504" y="339"><tspan dy="0" x="504">Profile &amp;</tspan><tspan dy="18" x="504">Understand</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="504" y="408"><tspan dy="0" x="504">Data profiling,</tspan><tspan dy="17" x="504">classification and</tspan><tspan dy="17" x="504">quality</tspan><tspan dy="17" x="504">assessment</tspan></text><path d="M616 380 L622 385 L616 390" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><rect fill="var(--cp-paper)" height="225" rx="8" stroke="var(--cp-rule)" width="124" x="623" y="275"></rect><rect fill="var(--cp-badge-harmonize)" height="25" rx="6" stroke="var(--cp-badge-harmonize)" width="25" x="633" y="288"></rect><text fill="var(--cp-badge-ink)" font-size="11" font-weight="500" x="640" y="305"><tspan dy="0" x="640">3</tspan></text><text fill="var(--cp-ink)" font-size="12" font-weight="500" x="633" y="339"><tspan dy="0" x="633">Enrich with AI</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="633" y="408"><tspan dy="0" x="633">Attribute</tspan><tspan dy="17" x="633">enrichment using</tspan><tspan dy="17" x="633">LLMs and external</tspan><tspan dy="17" x="633">knowledge</tspan></text><path d="M745 380 L751 385 L745 390" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><rect fill="var(--cp-paper)" height="225" rx="8" stroke="var(--cp-rule)" width="124" x="752" y="275"></rect><rect fill="var(--cp-badge-map)" height="25" rx="6" stroke="var(--cp-badge-map)" width="25" x="762" y="288"></rect><text fill="var(--cp-badge-ink)" font-size="11" font-weight="500" x="769" y="305"><tspan dy="0" x="769">4</tspan></text><text fill="var(--cp-ink)" font-size="12" font-weight="500" x="762" y="339"><tspan dy="0" x="762">Canonical</tspan><tspan dy="18" x="762">Mapping</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="762" y="408"><tspan dy="0" x="762">Map to target</tspan><tspan dy="17" x="762">data models,</tspan><tspan dy="17" x="762">standardize and</tspan><tspan dy="17" x="762">validate</tspan></text><path d="M874 380 L880 385 L874 390" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><rect fill="var(--cp-paper)" height="225" rx="8" stroke="var(--cp-rule)" width="124" x="881" y="275"></rect><rect fill="var(--cp-badge-publish)" height="25" rx="6" stroke="var(--cp-badge-publish)" width="25" x="891" y="288"></rect><text fill="var(--cp-badge-ink)" font-size="11" font-weight="500" x="898" y="305"><tspan dy="0" x="898">5</tspan></text><text fill="var(--cp-ink)" font-size="12" font-weight="500" x="891" y="339"><tspan dy="0" x="891">Publish to Data</tspan><tspan dy="18" x="891">Management</tspan><tspan dy="18" x="891">Platforms</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="891" y="408"><tspan dy="0" x="891">Generate curated,</tspan><tspan dy="17" x="891">Data</tspan><tspan dy="17" x="891">Management</tspan><tspan dy="17" x="891">Platform-ready</tspan><tspan dy="17" x="891">data with lineage</tspan><tspan dy="17" x="891">and audit</tspan></text><text fill="var(--cp-accent)" font-size="10" font-weight="500" x="367" y="535"><tspan dy="0" x="367">CAPABILITIES ACROSS THE PROCESS</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="366" y="550"></rect><circle cx="380" cy="570" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="391" y="573"><tspan dy="0" x="391">Data Quality &amp; Validation</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="582" y="550"></rect><circle cx="596" cy="570" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="607" y="573"><tspan dy="0" x="607">Duplicate Detection</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="798" y="550"></rect><circle cx="812" cy="570" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="823" y="573"><tspan dy="0" x="823">Business Rules &amp;</tspan><tspan dy="18" x="823">Standardization</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="366" y="618"></rect><circle cx="380" cy="638" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="391" y="641"><tspan dy="0" x="391">Canonical Model &amp;</tspan><tspan dy="18" x="391">Reference Data</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="582" y="618"></rect><circle cx="596" cy="638" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="607" y="641"><tspan dy="0" x="607">Hierarchy Management</tspan></text><rect fill="var(--cp-canvas)" height="55" rx="7" stroke="var(--cp-rule)" width="205" x="798" y="618"></rect><circle cx="812" cy="638" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="12" font-weight="400" x="823" y="641"><tspan dy="0" x="823">Explainability &amp; Audit</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="367" y="704"><tspan dy="0" x="367">Standardized, harmonized, enriched · lineage and audit</tspan></text><path d="M1028 456H1062" fill="none" stroke="var(--cp-connector)" stroke-width="1.5"></path><path class="cd-signal" d="M1028 456H1062" fill="none" stroke="var(--cp-signal)" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M1053 451 L1059 456 L1053 461" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><text fill="var(--cp-ink)" font-size="17" font-weight="500" x="1080" y="222"><tspan dy="0" x="1080">Data Management</tspan><tspan dy="24" x="1080">Platforms</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="1080" y="283"><tspan dy="0" x="1080">High-quality, AI-enriched data for</tspan><tspan dy="18" x="1080">downstream applications.</tspan></text><rect fill="var(--cp-paper)" height="65" rx="7" stroke="var(--cp-soft-rule)" width="210" x="1080" y="337"></rect><rect fill="var(--cp-badge-harmonize)" height="65" rx="1" stroke="var(--cp-badge-harmonize)" width="4" x="1080" y="337"></rect><text fill="var(--cp-label-harmonize)" font-size="14" font-weight="500" x="1094" y="362"><tspan dy="0" x="1094">Customer 360</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="1094" y="384"><tspan dy="0" x="1094">Unified customer data</tspan></text><rect fill="var(--cp-paper)" height="65" rx="7" stroke="var(--cp-soft-rule)" width="210" x="1080" y="416"></rect><rect fill="var(--cp-badge-ingest)" height="65" rx="1" stroke="var(--cp-badge-ingest)" width="4" x="1080" y="416"></rect><text fill="var(--cp-label-ingest)" font-size="14" font-weight="500" x="1094" y="441"><tspan dy="0" x="1094">Product 360</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="1094" y="463"><tspan dy="0" x="1094">Consistent product data</tspan></text><rect fill="var(--cp-paper)" height="65" rx="7" stroke="var(--cp-soft-rule)" width="210" x="1080" y="495"></rect><rect fill="var(--cp-badge-profile)" height="65" rx="1" stroke="var(--cp-badge-profile)" width="4" x="1080" y="495"></rect><text fill="var(--cp-label-profile)" font-size="14" font-weight="500" x="1094" y="520"><tspan dy="0" x="1094">Location 360</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="1094" y="542"><tspan dy="0" x="1094">Standardized location data</tspan></text><rect fill="var(--cp-paper)" height="65" rx="7" stroke="var(--cp-soft-rule)" width="210" x="1080" y="574"></rect><rect fill="var(--cp-badge-publish)" height="65" rx="1" stroke="var(--cp-badge-publish)" width="4" x="1080" y="574"></rect><text fill="var(--cp-label-publish)" font-size="14" font-weight="500" x="1094" y="599"><tspan dy="0" x="1094">Supplier 360</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="1094" y="621"><tspan dy="0" x="1094">Trusted supplier data</tspan></text><text fill="var(--cp-subtle)" font-size="10" font-weight="400" x="1080" y="680"><tspan dy="0" x="1080">And more downstream applications.</tspan></text><text fill="var(--cp-accent)" font-size="11" font-weight="500" x="1080" y="702"><tspan dy="0" x="1080">Platform-ready data</tspan></text><path d="M1308 456H1325V303H1342 M1325 456V577H1342" fill="none" stroke="var(--cp-connector)" stroke-width="1.5"></path><path class="cd-signal" d="M1308 456H1325V303H1342 M1325 456V577H1342" fill="none" stroke="var(--cp-signal)" stroke-dasharray="5 16" stroke-width="2.5"></path><path d="M1333 298 L1339 303 L1333 308" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><path d="M1333 572 L1339 577 L1333 582" fill="none" stroke="var(--cp-signal)" stroke-width="1.5"></path><text fill="var(--cp-ink)" font-size="16" font-weight="500" x="1360" y="222"><tspan dy="0" x="1360">Business Users</tspan></text><circle cx="1365" cy="250" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="254"><tspan dy="0" x="1378">Data Stewards</tspan></text><circle cx="1365" cy="280" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="284"><tspan dy="0" x="1378">Data Engineers</tspan></text><circle cx="1365" cy="310" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="314"><tspan dy="0" x="1378">Business Analysts</tspan></text><circle cx="1365" cy="340" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="344"><tspan dy="0" x="1378">Data Consumers</tspan></text><circle cx="1365" cy="370" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="374"><tspan dy="0" x="1378">Executives</tspan></text><text fill="var(--cp-ink)" font-size="16" font-weight="500" x="1360" y="465"><tspan dy="0" x="1360">Trusted Data for</tspan><tspan dy="24" x="1360">Analytics &amp; AI</tspan></text><text fill="var(--cp-subtle)" font-size="11" font-weight="400" x="1360" y="510"><tspan dy="0" x="1360">Intended benefits</tspan></text><circle cx="1365" cy="536" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="540"><tspan dy="0" x="1378">Better Business Decisions</tspan></text><circle cx="1365" cy="566" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="570"><tspan dy="0" x="1378">Operational Efficiency</tspan></text><circle cx="1365" cy="596" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="600"><tspan dy="0" x="1378">Innovation at Scale</tspan></text><circle cx="1365" cy="626" fill="var(--cp-signal)" r="3"></circle><text fill="var(--cp-copy)" font-size="13" font-weight="400" x="1378" y="630"><tspan dy="0" x="1378">Sovereign Infrastructure</tspan></text><rect fill="var(--cp-panel)" height="91" rx="10" stroke="var(--cp-rule)" width="1540" x="30" y="746"></rect><text fill="var(--cp-copy)" font-size="14" font-weight="500" x="49" y="774"><tspan dy="0" x="49">On-Premises</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="49" y="798"><tspan dy="0" x="49">Customer Environment</tspan></text><path d="M414 764V819" stroke="var(--cp-connector)"></path><text fill="var(--cp-copy)" font-size="14" font-weight="500" x="434" y="774"><tspan dy="0" x="434">Cloud</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="434" y="798"><tspan dy="0" x="434">AWS / Azure / GCP / OCI / Huawei etc.</tspan></text><path d="M799 764V819" stroke="var(--cp-connector)"></path><text fill="var(--cp-copy)" font-size="14" font-weight="500" x="819" y="774"><tspan dy="0" x="819">Security &amp; Access Control</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="819" y="798"><tspan dy="0" x="819">SSO, RBAC, Encryption in Transit &amp; at Rest</tspan></text><path d="M1184 764V819" stroke="var(--cp-connector)"></path><text fill="var(--cp-copy)" font-size="14" font-weight="500" x="1204" y="774"><tspan dy="0" x="1204">Scalable &amp; Modular</tspan></text><text fill="var(--cp-subtle)" font-size="12" font-weight="400" x="1204" y="798"><tspan dy="0" x="1204">Deploy as per business needs</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="500" x="30" y="862"><tspan dy="0" x="30">COSMO AI × DATA MANAGEMENT PLATFORMS</tspan></text><text fill="var(--cp-copy)" font-size="11" font-weight="400" x="1294" y="862"><tspan dy="0" x="1294">Accelerate · Integrate · Innovate</tspan></text></svg></div><div class="cv-footer"><p class="cv-reading-note">Read left to right. Expand to inspect the details.</p><button class="cv-expand" disabled type="button">Expand diagram <span aria-hidden="true">↗</span></button></div><dialog aria-label="Expanded COSMO AI architecture" class="cv-dialog"><div class="cv-dialog-bar"><strong>COSMO AI architecture</strong><div><button aria-label="Zoom out" data-cv-zoom="out" type="button">−</button><button data-cv-zoom="fit" type="button">Fit</button><button aria-label="Zoom in" data-cv-zoom="in" type="button">+</button><button autofocus="" data-cv-close="" type="button">Close</button></div></div><div class="cv-dialog-body"></div></dialog></div><details class="cp-full-architecture"><summary>Explore the complete architecture</summary><figure aria-describedby="cosmo-diagram-caption" aria-labelledby="cosmo-diagram-title">
     <header class="cp-head"><p class="cp-kicker">Product architecture / Process overview</p>
     <h4 class="cp-title" id="cosmo-diagram-title">COSMO AI</h4>
     <p class="cp-subtitle">The Enterprise Data Harmonization Accelerator</p><p class="cp-purpose">An AI-powered accelerator for Data Management Platforms to harmonize, enrich and prepare enterprise data.</p></header><ol aria-label="Four headline phases" class="cp-phases"><li><span aria-hidden="true" class="cp-phase-number">01</span><strong>Ingest</strong><small>Connect to diverse sources</small></li><li><span aria-hidden="true" class="cp-phase-number">02</span><strong>Understand</strong><small>Profile, classify, enrich</small></li><li><span aria-hidden="true" class="cp-phase-number">03</span><strong>Harmonize</strong><small>Standardize, validate, map</small></li><li><span aria-hidden="true" class="cp-phase-number">04</span><strong>Accelerate</strong><small>Prepare for Data Management Platforms</small></li></ol><div class="cp-main"><div class="cp-sources"><h5 class="cp-section-title">Data Sources</h5><div class="cp-source-list"><div class="cp-source"><h6>Enterprise Systems</h6><p>Source system, CRM, HCM, ITSM etc.</p><p class="cp-brands">SAP, Oracle, Microsoft, Salesforce, ServiceNow, Workday, and more.</p><div class="cp-source-logos"><span class="cv-brand" title="SAP"><img alt="SAP" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-2340822c4112afdc.webp" width="112"/></span><span class="cv-brand" title="Oracle"><img alt="Oracle" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-d2ecdae4110c700a.webp" width="112"/></span><span class="cv-brand" title="Microsoft"><img alt="Microsoft" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-ccb8f1277b41e96f.webp" width="112"/></span><span class="cv-brand" title="Salesforce"><img alt="Salesforce" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-d854c1c6a3e4be6e.webp" width="112"/></span><span class="cv-brand" title="ServiceNow"><img alt="ServiceNow" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-7c04bcac5b374191.webp" width="112"/></span><span class="cv-brand" title="Workday"><img alt="Workday" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-3c9dc4f2732d4090.webp" width="112"/></span></div></div><div class="cp-source"><h6>Files &amp; Documents</h6><p>Excel, PDF, JSON, XML, etc.</p><p class="cp-brands">Spreadsheets, document files, and more.</p></div><div class="cp-source"><h6>Databases</h6><p>SQL Server, Oracle, MySQL, PostgreSQL, MongoDB, Snowflake, etc.</p><p class="cp-brands">Database sources and more.</p><div class="cp-source-logos"><span class="cv-brand" title="SQL Server"><img alt="SQL Server" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-8f9cab36264d04f1.webp" width="112"/></span><span class="cv-brand" title="Oracle"><img alt="Oracle" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-d2ecdae4110c700a.webp" width="112"/></span><span class="cv-brand" title="MySQL"><img alt="MySQL" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-7eabc826cbd0abac.webp" width="112"/></span><span class="cv-brand" title="PostgreSQL"><img alt="PostgreSQL" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-1add1908efd7406c.webp" width="112"/></span><span class="cv-brand" title="MongoDB"><img alt="MongoDB" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-80c7ee112a8222f8.webp" width="112"/></span><span class="cv-brand" title="Snowflake"><img alt="Snowflake" decoding="async" height="48" loading="lazy" src="assets/cosmo-architecture/media-643deaff6fbf36f3.webp" width="112"/></span></div></div><div class="cp-source"><h6>APIs &amp; Applications</h6><p>REST APIs, Cloud Applications, Third-party systems, etc.</p><p class="cp-brands">Application sources and more.</p></div></div><div aria-label="Supported input types" class="cp-types"><span>Structured</span><span>Semi-structured</span><span>Unstructured</span></div></div><div class="cp-engine"><h5 class="cp-section-title">The harmonization engine</h5><ol aria-label="Five processing stages" class="cp-stage-list"><li class="cp-stage"><div><h6>Ingest &amp; Parse</h6><p>Multi-format ingestion and automated parsing</p></div></li><li class="cp-stage"><div><h6>Profile &amp; Understand</h6><p>Data profiling, classification and quality assessment</p></div></li><li class="cp-stage"><div><h6>Enrich with AI</h6><p>Attribute enrichment using LLMs and external knowledge</p></div></li><li class="cp-stage"><div><h6>Canonical Mapping</h6><p>Map to target data models, standardize and validate</p></div></li><li class="cp-stage"><div><h6>Publish to Data Management Platforms</h6><p>Generate curated, Data Management Platform-ready data with lineage and audit</p></div></li></ol><p class="cp-case-note">The workflow retains source information for review.</p></div></div><div class="cp-capabilities"><h5 class="cp-section-title">Capabilities across the process</h5><ul><li>Data Quality &amp; Validation</li><li>Duplicate Detection</li><li>Business Rules &amp; Standardization</li><li>Canonical Model &amp; Reference Data</li><li>Hierarchy Management</li><li>Explainability &amp; Audit</li></ul></div><div class="cp-transfer"><strong>Data Management Platform-ready data</strong><span>Standardized, harmonized, enriched</span></div><div class="cp-platforms"><h5 class="cp-section-title">Data Management Platforms</h5><p>Designed to support Data Management Platforms’ downstream apps with high-quality, AI-enriched data from COSMO AI.</p><ul class="cp-apps"><li><strong>Customer 360</strong><span>Unified customer data</span></li><li><strong>Product 360</strong><span>Consistent product data</span></li><li><strong>Location 360</strong><span>Standardized location data</span></li><li><strong>Supplier 360</strong><span>Trusted supplier data</span></li></ul><p class="cp-more">And more downstream applications.</p></div><div class="cp-people-value"><div><h5 class="cp-section-title">Business Users</h5><ul><li>Data Stewards</li><li>Data Engineers</li><li>Business Analysts</li><li>Data Consumers</li><li>Executives</li></ul></div><div><h5 class="cp-section-title">Trusted Data for Analytics &amp; AI</h5><p class="cp-outcome-note">Intended benefits in the supplied architecture</p><ul><li>Better Business Decisions</li><li>Operational Efficiency</li><li>Innovation at Scale</li><li>Sovereign Infrastructure</li></ul></div></div><div class="cp-foundations"><h5 class="cp-section-title">Deployment &amp; operating foundations</h5><dl class="cp-foundation-grid"><div><dt>On-Premises</dt><dd>Customer Environment</dd></div><div><dt>Cloud</dt><dd>AWS / Azure / GCP / OCI / Huawei etc.</dd></div><div><dt>Security &amp; Access Control</dt><dd>SSO, RBAC, Encryption in Transit &amp; at Rest</dd></div><div><dt>Scalable &amp; Modular</dt><dd>Deploy as per business needs</dd></div></dl></div><figcaption class="cp-caption" id="cosmo-diagram-caption"><strong>COSMO AI × DATA MANAGEMENT PLATFORMS</strong><span>Accelerate · Integrate · Innovate</span></figcaption></figure></details></section>
@@ -468,7 +581,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     </div>
     <div class="method">
       <article><div class="n">Featured · In production</div><h3>Hybrid Entity Matching</h3><p>100,000 assessed · 90,000 auto-matched · 10,000 to stewards.<br>Fuzzy matching (Damerau-Levenshtein), 50+ country address validation.</p></article>
-      <article><div class="n">Featured · Deployed</div><h3>Sovereign AI Master Data</h3><p>Deployed on Huawei MaaS, live read-only SAP + Salesforce.<br>Cited responses, client controls AI data access.</p></article>
+      <article><div class="n">Featured · Deployed</div><h3>Sovereign AI Master Data</h3><p>Deployed on <span class="org-label"><img class="org-icon" src="assets/brands/huawei.svg" alt="" width="18" height="18" decoding="async" loading="lazy">Huawei MaaS</span>, live read-only <span class="org-label"><img class="org-icon org-icon-wide" src="assets/cosmo-architecture/media-2340822c4112afdc.webp" alt="" width="27" height="18" decoding="async" loading="lazy">SAP</span> + <span class="org-label"><img class="org-icon org-icon-wide" src="assets/cosmo-architecture/media-d854c1c6a3e4be6e.webp" alt="" width="27" height="18" decoding="async" loading="lazy">Salesforce</span>.<br>Cited responses, client controls AI data access.</p></article>
       <article><div class="n">Featured · Validated on SAP data</div><h3>Industrial Material Master</h3><p>51,441 SAP records · 50,286 eligible · 1,155 for review.<br>Traceable changes, steward decision workbooks.</p></article>
     </div>
   </div>
@@ -518,24 +631,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
 
 <section id="work">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker">Selected work</p>
-      <h2>12 DI Labs AI engagements</h2>
-      <p>All 12 are DI Labs AI engagements I lead as AI lead, all implemented and grouped by status: 1 in production, 2 deployed, 9 delivered. <strong>In production:</strong> running live in production use. <strong>Deployed:</strong> deployed in a client environment with live system access. <strong>Delivered:</strong> built and handed over for client use, including work validated on client data with results handed over in workbooks. Hybrid Entity Matching is the one among these 12 in production.</p>
+    <div class="sec-head work-heading">
+      <h2 id="work-title">12 DI Labs AI engagements</h2>
+      <p>One in production, two deployed, and nine delivered.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filter implementations">
-      <button class="filter-btn" aria-pressed="true" data-filter="all">All 12</button>
-      <button class="filter-btn" aria-pressed="false" data-filter="master">Master data</button>
-      <button class="filter-btn" aria-pressed="false" data-filter="doc">Documents</button>
-      <button class="filter-btn" aria-pressed="false" data-filter="gov">Governance &amp; agents</button>
-      <button class="filter-btn" aria-pressed="false" data-filter="match">Matching &amp; reconciliation</button>
+    <div class="project-deck" id="work-carousel" role="region" aria-roledescription="carousel" aria-labelledby="work-title" hidden>
+      <div class="project-stage"></div>
+      <div class="project-controls">
+        <div class="project-steppers">
+          <button class="project-arrow" type="button" data-project-step="-1" aria-label="Previous project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="project-position" aria-hidden="true"></span>
+          <button class="project-arrow" type="button" data-project-step="1" aria-label="Next project"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <label class="project-category"><span>Filter</span><select id="project-category">
+          <option value="all">All engagements</option>
+          <option value="master">Master data</option>
+          <option value="doc">Documents</option>
+          <option value="gov">Governance &amp; agents</option>
+          <option value="match">Matching &amp; reconciliation</option>
+        </select></label>
+      </div>
+      <span class="project-sr-only" role="status" id="project-announcement"></span>
     </div>
+    <dialog class="case-dialog" id="case-dialog">
+      <div class="case-dialog-toolbar">
+        <span id="case-dialog-status"></span>
+        <button type="button" id="case-dialog-close" class="btn ghost case-dialog-close" autofocus>Close</button>
+      </div>
+      <div class="case-dialog-scroll">
+        <figure class="case-dialog-figure"><img class="case-dialog-image" alt=""><figcaption>Illustrative artwork</figcaption></figure>
+        <div class="case-dialog-content"></div>
+      </div>
+    </dialog>
     <div class="cases" id="caseGrid">
       <h3 class="group-head">In production</h3>
-      <article class="case case-feature" id="hybrid-matching" data-cat="match">
+      <article class="case case-feature" id="hybrid-matching" data-cat="match" data-cover="assets/projects/hybrid-matching.webp">
         <div>
           <h3>Hybrid Entity Matching</h3>
-          <p>Rules find possible matches between records. Semantic assessment ranks the evidence, and data stewards decide whether to approve the proposed link.</p>
+          <p>Production entity resolution with source evidence and steward approval before a link or merge.</p>
           <a class="btn" href="#lab">Try the matching lab</a>
         </div>
         <dl class="case-metrics">
@@ -543,64 +676,50 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
           <div><dt>Auto-matched</dt><dd>90,000</dd></div>
           <div><dt>Routed for steward review</dt><dd>10,000</dd></div>
         </dl>
-        <div class="match-process">
-          <h4 class="match-process-title">From candidate pair to approved link</h4>
-          <div class="steps" role="tablist" aria-label="Matching workflow" data-stage-tabs>
-            <button class="step-btn" id="match-tab-candidates" type="button" role="tab" aria-controls="match-panel-candidates" aria-selected="true" tabindex="0">Candidate generation</button>
-            <button class="step-btn" id="match-tab-decision" type="button" role="tab" aria-controls="match-panel-decision" aria-selected="false" tabindex="-1">After an auto-match</button>
-          </div>
-          <div class="match-panel" id="match-panel-candidates" role="tabpanel" aria-labelledby="match-tab-candidates" tabindex="0">
-            <div>
-              <h5>Two illustrative source records</h5>
-              <dl>
-                <div><dt>Record A</dt><dd class="match-value">Dr Mira Sen · <mark>SYN-482</mark><br>Lakeside Hosp</dd></div>
-                <div><dt>Record B</dt><dd class="match-value">M. Sen MD · <mark>SYN-482</mark><br>Lakeside Hospital</dd></div>
-              </dl>
-              <p class="match-note">The names, organisation and licence identifier are fictional.</p>
-            </div>
-            <div>
-              <h5>How the pair becomes a candidate</h5>
-              <ol class="match-stages">
-                <li><strong>Standardize source fields</strong>Normalize names and organisations while retaining source values and identifiers.</li>
-                <li><strong>Generate rule candidates</strong>Compare identifiers, standardized attributes, strings and phonetics. Techniques include Levenshtein and Jaro-Winkler.</li>
-                <li><strong>Assess and rank</strong>Semantic assessment adds a pair label, confidence and rationale. Here, the name, licence and organisation align.</li>
-              </ol>
-              <p class="match-note"><strong>Result:</strong> a ranked candidate pair with evidence attached.</p>
-            </div>
-          </div>
-          <div class="match-panel" id="match-panel-decision" role="tabpanel" aria-labelledby="match-tab-decision" tabindex="0" hidden>
-            <div>
-              <h5>What the system passes forward</h5>
-              <dl>
-                <div><dt>Auto-match</dt><dd>A proposed link with its rationale, confidence and source evidence.</dd></div>
-                <div><dt>Ambiguous pair</dt><dd>Thresholds route uncertain cases to stewards, with conflicting or missing fields visible.</dd></div>
-              </dl>
-              <p class="match-note match-gate"><strong>Approval gate</strong><br>Source validation and a steward decision precede a link or merge.</p>
-            </div>
-            <div>
-              <h5>What the steward can decide</h5>
-              <dl>
-                <div><dt>Accept</dt><dd>Approve a link once authoritative source evidence corroborates the relationship.</dd></div>
-                <div><dt>Reject</dt><dd>Keep records separate when verified evidence contradicts the proposed link.</dd></div>
-                <div><dt>Hold</dt><dd>Keep the pair unresolved until missing evidence can be checked.</dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
+        <ol class="match-flow" role="list" aria-label="Matching workflow">
+          <li><h4>Find candidates</h4><p>Rules compare standardised attributes, identifiers, name variants, and phonetics.</p></li>
+          <li><h4>Rank the evidence</h4><p>Semantic assessment ranks pairs with a confidence score and a rationale for agreements or conflicts.</p></li>
+          <li><h4>Route the pair</h4><p>An auto-match puts forward a proposed link. Ambiguous pairs go to stewards for review.</p></li>
+          <li><h4>Validate and decide</h4><p>A steward checks the source evidence and can approve, reject, or hold the proposed link.</p></li>
+        </ol>
+
+        <div class="case-story"><div><h4>Challenge</h4><p>The proposition addressed a familiar matching trade-off: improving candidate coverage without allowing a model label or a similar name to override identity evidence.</p><ul><li><strong>Legitimate variants missed by strict rules</strong> Abbreviations, institution spellings and incomplete attributes can hide a plausible candidate relationship.</li><li><strong>Lookalikes admitted by permissive matching</strong> An exact name match can still connect distinct people. Contradictory identity evidence needs to remain decisive.</li><li><strong>Ambiguous pairs without trusted labels</strong> Missing identifiers and uncertain address history can leave a candidate unresolved.</li></ul></div><div><h4>Approach</h4><p>The production workflow used rules to identify candidate matches and semantic assessment to evaluate supporting evidence.</p><ul><li><strong>Generate rule candidates</strong> Compare standardized attributes, identifiers, strings and phonetics. Named techniques include Levenshtein and Jaro-Winkler.</li><li><strong>Assess semantic context</strong> Propose a pair label, confidence and rationale explaining agreements and conflicting fields. A rationale does not resolve missing source evidence.</li><li><strong>Rank with uncertainty visible</strong> Rank candidate pairs and apply stated thresholds toward governed link, merge or cluster decisions.</li><li><strong>Review identity decisions</strong> Route ambiguous cases to stewards for accept, reject or hold decisions. Any feedback or retraining loop remains conceptual until validated.</li></ul></div></div>
       </article>
       <h3 class="group-head">Deployed</h3>
-      <article class="case" data-cat="gov master"><span class="domain">Property &amp; hospitality · Middle East</span><h3>Sovereign AI Master Data</h3><p>Sovereign AI environment on Huawei MaaS, with master data standardisation alongside it. Also featured above.</p><div class="figs">2 workstreams implemented<br>Huawei MaaS · SAP · Salesforce</div><p style="margin-top:10px"><span class="tag prod">Deployed</span><span class="tag">Sovereign AI</span></p></article>
-      <article class="case" data-cat="master"><span class="domain">Industrial materials · Middle East</span><h3>Material Harmonization</h3><p>This is the Data Foundation Hub run. COSMO AI turns complex MRO material descriptions, full of abbreviations, dimensions and technical codes, into structured attributes and classification proposals, with source evidence available for review. The split below measures publication eligibility after steward review.</p><div class="figs">990,000 eligible for publication · 10,000 for review</div><p style="margin-top:10px"><span class="tag dep">Deployed · Hub run</span><span class="tag">COSMO AI</span></p></article>
+      <article class="case" data-cat="gov master" id="sovereign-master-data" data-cover="assets/projects/sovereign-master-data.webp"><span class="domain">Property &amp; hospitality · Middle East</span><h3>Sovereign AI Master Data</h3><p>Sovereign AI environment on Huawei MaaS, with master data standardisation alongside it. Also featured above.</p><div class="figs">2 workstreams implemented<br><span class="org-label"><img class="org-icon" src="assets/brands/huawei.svg" alt="" width="18" height="18" decoding="async" loading="lazy">Huawei MaaS</span> · <span class="org-label"><img class="org-icon org-icon-wide" src="assets/cosmo-architecture/media-2340822c4112afdc.webp" alt="" width="27" height="18" decoding="async" loading="lazy">SAP</span> · <span class="org-label"><img class="org-icon org-icon-wide" src="assets/cosmo-architecture/media-d854c1c6a3e4be6e.webp" alt="" width="27" height="18" decoding="async" loading="lazy">Salesforce</span></div><p style="margin-top:10px"><span class="tag prod">Deployed</span><span class="tag">Sovereign AI</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The two workstreams address master data quality and access to business information through sovereign AI.</p><ul><li><strong>Identity and hierarchy gaps</strong> Similar names, missing identifiers and unclear account-to-asset links need source evidence.</li><li><strong>Hosting and model ownership</strong> Managed and private hosting are alternatives to assess against the customer’s requirements.</li><li><strong>Conflicting source information</strong> An assistant should not silently pick a source when authoritative information differs.</li></ul></div><div><h4>Approach</h4><p>The master data workstream standardized customer and vendor records and routed exceptions for review. The AI workstream deployed a client-controlled environment on Huawei MaaS.</p><ul><li><strong>Profile customer and vendor records</strong> Identify inconsistent information and potential duplicates.</li><li><strong>Standardize data and route exceptions</strong> Prepare consistent records and send unresolved cases for review.</li><li><strong>Define access to business data</strong> Set which business data the AI environment can access.</li><li><strong>Deploy the sovereign AI environment</strong> Host the environment on Huawei MaaS.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="master" id="material-harmonization" data-cover="assets/projects/material-harmonization.webp"><span class="domain">Industrial materials · Middle East</span><h3>Material Harmonization</h3><p>This is the Data Foundation Hub run. COSMO AI turns complex MRO material descriptions, full of abbreviations, dimensions and technical codes, into structured attributes and classification proposals, with source evidence available for review. The split below measures publication eligibility after steward review.</p><div class="figs">990,000 eligible for publication · 10,000 for review</div><p style="margin-top:10px"><span class="tag dep">Deployed · Hub run</span><span class="tag">COSMO AI</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>Maintenance, repair and operations (MRO) descriptions often combine abbreviations, dimensions and technical codes in a single line. Missing specifications and conflicting source values make consistent interpretation difficult.</p><ul><li><strong>Material attributes hidden in free text</strong> Sizes, grades and variant codes need to be extracted from descriptions before they can be organized into consistent fields.</li><li><strong>Conflicting values across sources</strong> Source system and vendor descriptions can disagree. Resolving a record requires preserving where each specification came from.</li><li><strong>Similarity without proven equivalence</strong> Descriptions that look alike can still differ in finish, variant or manufacturer. A possible duplicate needs review before any merge.</li></ul></div><div><h4>Approach</h4><p>DatAInfa demonstrated COSMO AI’s workflow for preparing material proposals. The approach combines attribute extraction and taxonomy mapping with validation, audit information and a visible review queue.</p><ul><li><strong>Upload and profile</strong> Inspect source fields, descriptions and gaps to understand the material information available.</li><li><strong>Normalize and extract</strong> Expand abbreviations and parse descriptions into proposed material attributes.</li><li><strong>Propose classification</strong> Suggest taxonomy mappings and validate fields, keeping unmapped records visible.</li><li><strong>Retain audit and review</strong> Preserve source values, rule audit information and unresolved items for steward review.</li></ul></div></div>
+      </article>
       <h3 class="group-head">Delivered</h3>
-      <article class="case" data-cat="master"><span class="domain">Industrial manufacturing · Multi-plant</span><h3>Industrial Material Master</h3><p>Validated on SAP material extracts from a multi-plant manufacturer, with traceable changes and steward decision workbooks. Also featured above.</p><div class="figs">51,441 processed<br>50,286 eligible · 1,155 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">SAP</span></p></article>
-      <article class="case" data-cat="master"><span class="domain">Pharmaceuticals</span><h3>Pharmaceutical Location Master</h3><p>A consistent town, district and state location master built with reference-guided rules against the Pincode Directory and Census references, with source-row traceability retained throughout.</p><div class="figs">31,613 processed<br>24,810 eligible · 6,803 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Data quality</span></p></article>
-      <article class="case" data-cat="doc"><span class="domain">Food &amp; consumer products</span><h3>Product Specification Extraction</h3><p>A custom extraction service converts text-based PDF specifications into structured JSON against a 30-field reference set, preserving units, limit operators and conditions instead of flattening them away.</p><div class="figs">30 fields · Text PDF in<br>Structured JSON out</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Extraction</span></p></article>
-      <article class="case" data-cat="doc gov"><span class="domain">Financial market infrastructure</span><h3>Document Intelligence &amp; Governance</h3><p>MetaFlow Pro turns mixed-format documents into structured content signals for discovery, sensitive-data review and governance in the Informatica catalogue. File facts and model interpretation stay distinct.</p><div class="figs">18+ formats processed<br>Metadata + sensitive-data indicators</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">MetaFlow Pro</span></p></article>
-      <article class="case" data-cat="match"><span class="domain">Consumer brands &amp; commerce</span><h3>Invoice Payment Reconciliation</h3><p>Category-specific rules connect invoices, payments and credit notes in a browser review workflow with visible exceptions. A calculated residual never stands in for evidence.</p><div class="figs">90% payments &amp; invoices matched<br>80%+ returns &amp; credit notes</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Rule engine</span></p></article>
-      <article class="case" data-cat="master"><span class="domain">Dairy &amp; consumer products · Middle East</span><h3>Dairy Material Quality</h3><p>Pack, ingredient and specification differences made visible before release, including the traps: equal total volume hiding different unit sizes, and conflicting ingredient limits across sources.</p><div class="figs">5,000 processed<br>4,500 eligible · 500 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">COSMO AI</span></p></article>
-      <article class="case" data-cat="match"><span class="domain">Hospitality &amp; resorts</span><h3>Hospitality Guest 360</h3><p>Implemented to bring together identity, preferences, loyalty and stay context from Informatica MDM, Salesforce Data Cloud and legacy data, while preserving consent scope and review boundaries. No automatic identity merge.</p><div class="figs">10,000 guest IDs<br>3 source systems</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Guest 360</span></p></article>
-      <article class="case" data-cat="gov"><span class="domain">Life sciences research</span><h3>Governed Enterprise Agents</h3><p>An enterprise-agent foundation implemented for a regulated environment, with a concrete control set: per-user access checks before retrieval, a citation required for every answer, and an evaluation gate before rollout, with all agent actions logged for audit.</p><div class="figs">1 use case<br>3 controls: access · citations · eval gate</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Azure AI Search</span></p></article>
-      <article class="case" data-cat="gov doc"><span class="domain">Life sciences enterprise</span><h3>Unstructured Information Governance</h3><p>A governance implementation with a concrete control set: a file inventory scan, sensitive-data classification, and a retention and deletion workflow that requires approval before any deletion, keeping inventory, interpretation and control decision separate.</p><div class="figs">3 governance functions<br>10,000 files</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Governance</span></p></article>
+      <article class="case" data-cat="master" id="industrial-material-master" data-cover="assets/projects/industrial-material-master.webp"><span class="domain">Industrial manufacturing · Multi-plant</span><h3>Industrial Material Master</h3><p>Validated on SAP material extracts from a multi-plant manufacturer, with traceable changes and steward decision workbooks. Also featured above.</p><div class="figs">51,441 processed<br>50,286 eligible · 1,155 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">SAP</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The challenge was to make inconsistent plant extracts comparable without treating similar descriptions as proof that materials were interchangeable.</p><ul><li><strong>Plant codes and inconsistent descriptions</strong> Source identifiers and abbreviated text needed to remain available even after proposed descriptions and classifications were prepared.</li><li><strong>Units and missing specifications</strong> Belts could lack manufacturer and length conventions; packing materials could use units that cannot be converted without additional measurements.</li><li><strong>Conflicting grades and tax attributes</strong> Viscosity grades and HSN values required explicit review. Shared short descriptions could not justify a merge or a tax-classification decision.</li></ul></div><div><h4>Approach</h4><p>COSMO AI prepared mechanical standardization and classification or duplicate proposals from multi-plant SAP extracts. The outputs preserved the information needed to inspect and approve a change.</p><ul><li><strong>Profile plant extracts</strong> Retain source codes, original fields and quality gaps. Reconcile source-reference codes against the working and quarantine populations.</li><li><strong>Normalize and parse</strong> Standardize supported text and attributes, including descriptions and proposed unit mappings, without inventing missing specifications.</li><li><strong>Compare and propose</strong> Prepare classes and duplicate candidates while preserving grades, units, manufacturer gaps and tax-attribute disagreements.</li><li><strong>Log and route review</strong> Keep rule-level change events, retained quarantine and decision workbooks so stewards can approve or reject proposals.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="master" id="pharmaceutical-location-master" data-cover="assets/projects/pharmaceutical-location-master.webp"><span class="domain">Pharmaceuticals</span><h3>Pharmaceutical Location Master</h3><p>A consistent town, district and state location master built with reference-guided rules against the Pincode Directory and Census references, with source-row traceability retained throughout.</p><div class="figs">31,613 processed<br>24,810 eligible · 6,803 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Data quality</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The matching problem combined imperfect source text with uncertain geographic context. The output needed to preserve that uncertainty rather than replace it with a forced match.</p><ul><li><strong>Spelling variants and embedded postal codes</strong> Town fields can contain abbreviated names, postal codes, and other source details that need to be kept separately.</li><li><strong>Ambiguous towns and inconsistent districts</strong> A town could have multiple district candidates. Missing postal codes or coordinates could leave no evidence-based tie-breaker.</li><li><strong>Duplicates, scope and reversible exceptions</strong> The workflow separates duplicates and out-of-scope records while preserving their original values and source IDs.</li></ul></div><div><h4>Approach</h4><p>The Data Transformation Hub workflow retained SRC_ROWID and original fields, normalized location text and evaluated conservative matches against reference directories.</p><ul><li><strong>Retain and check scope</strong> Keep the original values and source IDs. Set duplicates and out-of-scope records aside for review.</li><li><strong>Normalize conservatively</strong> Standardize town spellings and separate postal codes from the town name. Keep the original text for review.</li><li><strong>Match reference evidence</strong> Evaluate exact, compressed, embedded-PIN and conservative fuzzy rules against the Pincode Directory. Use district agreement and group evidence instead of forcing a similarity match.</li><li><strong>Group exceptions for signoff</strong> Carry ambiguity, proposed corrections and recoverable exceptions into grouped decisions for customer review.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="doc" id="product-specification-extraction" data-cover="assets/projects/product-specification-extraction.webp"><span class="domain">Food &amp; consumer products</span><h3>Product Specification Extraction</h3><p>A custom extraction service converts text-based PDF specifications into structured JSON against a 30-field reference set, preserving units, limit operators and conditions instead of flattening them away.</p><div class="figs">30 fields · Text PDF in<br>Structured JSON out</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Extraction</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>Moving a product specification into structured fields can create false confidence if source wording and qualifiers are dropped.</p><ul><li><strong>Template values mistaken for source truth</strong> A requested output shape can contain a different product, origin or role label from the representative specification.</li><li><strong>Operators, units and conditions lost</strong> A number without its strict limit operator, measurement unit or application condition can communicate a different requirement.</li><li><strong>Missing values treated as zero</strong> A blank source field is not a zero measurement. A minimum shelf-life period is not automatically an expiry date.</li></ul></div><div><h4>Approach</h4><p>The service reads text-based specification PDFs and returns product and quality fields in structured JSON.</p><ul><li><strong>Accept text-based PDFs</strong> Upload a product specification PDF containing selectable text.</li><li><strong>Extract product and quality fields</strong> Return structured JSON using a reference set of 30 fields.</li><li><strong>Preserve specification details</strong> Review the extracted values alongside units, qualifiers and conditions from the source.</li><li><strong>Check against the source PDF</strong> Compare proposed fields with the original wording before using them downstream.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="doc gov" id="document-intelligence" data-cover="assets/projects/document-intelligence.webp"><span class="domain">Financial market infrastructure</span><h3>Document Intelligence &amp; Governance</h3><p>MetaFlow Pro turns mixed-format documents into structured content signals for discovery, sensitive-data review and governance in the Informatica catalogue. File facts and model interpretation stay distinct.</p><div class="figs">18+ formats processed<br>Metadata + sensitive-data indicators</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">MetaFlow Pro</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The challenge was to provide useful governance signals without treating incomplete extraction or a stored algorithm score as verified classification.</p><ul><li><strong>Mixed document formats and image content</strong> Native PDF text and image pages require different analysis coverage. Successful text extraction does not prove that scanned inserts were assessed.</li><li><strong>Low legibility and multiple identity types</strong> Rotated, blurred or low-contrast mock documents can leave fields unresolved. Multi-ID handling needs specific validation.</li><li><strong>Interpreting scores and sensitive-data flags</strong> Stored quality or accuracy-labelled scores are not independent measurements. Negative PII flags are inconclusive when extraction coverage is uncertain.</li></ul></div><div><h4>Approach</h4><p>MetaFlow Pro identifies incoming file formats, extracts metadata and content indicators, and sends structured results to the Informatica catalogue for governance review.</p><ul><li><strong>Collect documents</strong> Collect documents through uploads and monitored folders while retaining source metadata.</li><li><strong>Analyze content</strong> Identify file formats and extract embedded text or read images with OCR where applicable.</li><li><strong>Structure the results</strong> Prepare metadata and sensitive-information indicators for the Informatica catalogue.</li><li><strong>Review in Informatica</strong> Use the catalogue to find documents and review sensitive-information indicators. Flag unreadable pages for review.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="match" id="invoice-reconciliation" data-cover="assets/projects/invoice-reconciliation.webp"><span class="domain">Consumer brands &amp; commerce</span><h3>Invoice Payment Reconciliation</h3><p>Category-specific rules connect invoices, payments and credit notes in a browser review workflow with visible exceptions. A calculated residual never stands in for evidence.</p><div class="figs">90% payments &amp; invoices matched<br>80%+ returns &amp; credit notes</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Rule engine</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The work needed to distinguish a plausible relationship from a cleared financial position, especially where returns and credits were only partly resolved.</p><ul><li><strong>Aliases and references differ</strong> Ledger and statement identifiers required corrected customer mappings and source references before transaction candidates could be assessed.</li><li><strong>Deductions and credits need evidence</strong> A residual can be calculated without establishing whether a deduction or linked return is valid.</li><li><strong>Posting periods and document types disagree</strong> Matching amounts and references cannot justify clearing a balance in the wrong period or silently reclassifying a document.</li></ul></div><div><h4>Approach</h4><p>The application uses a custom rule engine, persistent customer references and separate invoice, payment and credit-note paths feeding a browser dashboard.</p><ul><li><strong>Validate paired inputs</strong> Check document types, dates and mappings before applying category-specific rules.</li><li><strong>Reuse customer references</strong> Retain corrected customer-master mappings for repeatable review rather than rebuilding aliases on every pass.</li><li><strong>Apply category-specific rules</strong> Handle invoice, payment and return/credit-note logic separately; preserve partial rule coverage and unresolved cases.</li><li><strong>Explain open exceptions</strong> Use period-filtered results and human review for unmatched items, unsupported deductions and cross-period questions.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="master" id="dairy-material-quality" data-cover="assets/projects/dairy-material-quality.webp"><span class="domain">Dairy &amp; consumer products · Middle East</span><h3>Dairy Material Quality</h3><p>Pack, ingredient and specification differences made visible before release, including the traps: equal total volume hiding different unit sizes, and conflicting ingredient limits across sources.</p><div class="figs">5,000 processed<br>4,500 eligible · 500 for review</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">COSMO AI</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>A consistent description alone could not resolve the business meaning of a material. The demonstration needed to retain disagreements instead of converting them into accepted catalogue records.</p><ul><li><strong>Different packs behind similar text</strong> Equal total case volume does not make different unit sizes and pack counts the same sellable SKU.</li><li><strong>Conflicting ingredient limits</strong> Supplier and plant specifications could state different limits. Revision and authority needed checking before a value could be selected.</li><li><strong>Uncertain material types</strong> Similar carton descriptions could carry conflicting raw-material and packaging classifications, with important attributes still missing.</li></ul></div><div><h4>Approach</h4><p>Records that passed the checks were eligible for publication. Records with unresolved issues went to the review queue.</p><ul><li><strong>Profile source records</strong> Inspect descriptions, pack structures and material types while keeping source values available.</li><li><strong>Normalize descriptions</strong> Expand supported abbreviations and parse explicit quantities, units and attributes without silently choosing between sources.</li><li><strong>Propose hierarchy</strong> Suggest placement and material structure, with conflicts and missing specifications still visible.</li><li><strong>Hold for review</strong> Send records with unresolved issues to the review queue.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="match" id="hospitality-guest-360" data-cover="assets/projects/hospitality-guest-360.webp"><span class="domain">Hospitality &amp; resorts</span><h3>Hospitality Guest 360</h3><p>Implemented to bring together identity, preferences, loyalty and stay context from Informatica MDM, Salesforce Data Cloud and legacy data, while preserving consent scope and review boundaries. No automatic identity merge.</p><div class="figs">10,000 guest IDs<br>3 source systems</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Guest 360</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The design problem was to make guest context available without turning partial evidence into an automatic identity merge or an unauthorized service action.</p><ul><li><strong>Identity fragments across systems</strong> Similar names and shared contact details may generate a candidate link, but they do not by themselves prove that two records identify the same person.</li><li><strong>Preferences change with context</strong> A long-standing profile preference can conflict with a later stay-specific request. Dates, scope and guest confirmation matter.</li><li><strong>Loyalty and spend need authoritative evidence</strong> Point balances, benefit policies and pending folios cannot be converted into confirmed eligibility or spend without verification.</li></ul></div><div><h4>Approach</h4><p>The workflow combined records from Informatica MDM, Salesforce Data Cloud, and legacy customer data.</p><ul><li><strong>Assemble guest context</strong> Illustrate joins across sample domains while preserving the source keys and the meaning of each table.</li><li><strong>Retain provenance and scope</strong> Keep source identifiers, timestamps, preference context and consent limitations available to the reviewer.</li><li><strong>Expose conflicts</strong> Leave uncertain identity links, changing preferences and pending transaction states open instead of choosing a source silently.</li><li><strong>Ground assistance in review</strong> Prepare context for staff review before any identity merge, loyalty award or other service commitment.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="gov" id="governed-enterprise-agents" data-cover="assets/projects/governed-enterprise-agents.webp"><span class="domain">Life sciences research</span><h3>Governed Enterprise Agents</h3><p>An enterprise-agent foundation implemented for a regulated environment, with a concrete control set: per-user access checks before retrieval, a citation required for every answer, and an evaluation gate before rollout, with all agent actions logged for audit.</p><div class="figs">1 use case<br>3 controls: access · citations · eval gate</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Azure AI Search</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>A useful assistant must respect source permissions and distinguish a supported observation from an unconfirmed hypothesis.</p><ul><li><strong>Restricted knowledge</strong> Access to one document does not confer permission to read a restricted appendix.</li><li><strong>Document authority</strong> A newer draft does not displace an effective controlled procedure.</li><li><strong>Incomplete evidence</strong> An observed event does not establish a scientific root cause or authorize regulated decisions.</li></ul></div><div><h4>Approach</h4><p>DatAInfa designed three controls for one proposed use case in a regulated environment.</p><ul><li><strong>Check what each user can access</strong> Retrieve information only from documents the user has permission to read.</li><li><strong>Cite the documents behind each answer</strong> Use the effective version of a procedure and cite the source so the reader can check it.</li><li><strong>Evaluate answer quality before rollout</strong> Check that answers follow access rules, cite the right sources and explain when the evidence is incomplete.</li></ul></div></div>
+      </article>
+      <article class="case" data-cat="gov doc" id="information-governance" data-cover="assets/projects/information-governance.webp"><span class="domain">Life sciences enterprise</span><h3>Unstructured Information Governance</h3><p>A governance implementation with a concrete control set: a file inventory scan, sensitive-data classification, and a retention and deletion workflow that requires approval before any deletion, keeping inventory, interpretation and control decision separate.</p><div class="figs">3 governance functions<br>10,000 files</div><p style="margin-top:10px"><span class="tag dep">Delivered</span><span class="tag">Governance</span></p>
+        <div class="case-story"><div><h4>Challenge</h4><p>The proposal needed to make uncertain versions, incomplete extraction and retention decisions visible for review.</p><ul><li><strong>Conflicting document versions</strong> Filenames and locations do not establish which version is authoritative.</li><li><strong>Incomplete or unreadable content</strong> File type and size are deterministic metadata; scanned content and approval status need separate interpretation.</li><li><strong>Retention and endpoint controls</strong> A missing policy trigger prevents a confident retention decision. Flagging and deletion are requested, not verified capabilities.</li></ul></div><div><h4>Approach</h4><p>The design inventories files, analyzes their contents and routes retention or deletion decisions to an authorized reviewer.</p><ul><li><strong>Discover permitted files</strong> Propose an inventory of location, type, size and source context.</li><li><strong>Interpret content</strong> Propose summaries, OCR and extraction where needed, retaining incomplete evidence.</li><li><strong>Link governance context</strong> Associate content with relevant metadata, ownership and lineage for review.</li><li><strong>Route retention and deletion decisions</strong> Give an authorized reviewer the file details, policy criteria and any unresolved questions needed to make a decision.</li></ul></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -616,15 +735,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
         <div class="when">Oct 2024 – Present</div>
         <div>
           <h3>Lead Data Scientist · DI Labs Lead</h3>
-          <p class="org">DatAInfa · Bengaluru · Started as a contract employee in Oct 2024</p>
+          <p class="org"><span class="org-label"><img class="org-icon" src="assets/brands/datainfa.png" alt="" width="18" height="18" decoding="async" loading="lazy">DatAInfa</span> · Bengaluru · Started as a contract employee in Oct 2024</p>
           <p class="scope">Lead the Data Foundation Hub for governed master data, with COSMO AI running inside it.</p>
           <ul>
-            <li><strong>Architecture.</strong> Designed the Hub workflow from source ingestion through publishing. Built the multi-agent orchestration with LangChain and CrewAI, with specialised agents for validation, compliance checks and automated decisions across 10+ business rules. The workflow preserves source lineage and requires steward approval before publication.</li>
-            <li><strong>Product and model ownership.</strong> Own the Hub’s product direction across Connect, Profile, Cleanse, Harmonize and Publish. Lead COSMO AI model development in a four-member team.</li>
-            <li>Shipped Hybrid Entity Matching, entity resolution, to production. Assessed 100,000 records, auto-matched 90,000, and routed 10,000 for human review. The matcher proposes links, stewards make merge decisions. Built on fuzzy matching, Damerau-Levenshtein distance, and international address validation across 50+ countries.</li>
-            <li>Engineered an OCR plus LLM plus RAG pipeline using FastAPI, LangChain, and FAISS to convert 22,000+ unstructured documents into structured MDM entities (document-ingest load, end-to-end): supports 50+ concurrent requests with under 500ms P95 latency.</li>
-            <li>AI lead for all 12 DI Labs AI engagements, including Sovereign AI on Huawei MaaS with live read-only SAP and Salesforce access, source citations, and client-controlled access. Fine-tuned Llama 4 Maverick with QLoRA, then paired with RAG for domain-specific retrieval. Search accuracy +50%, relevance 95%.</li>
-            <li>Built 10+ accelerators and authored 40+ whitepapers, and built the DI Labs Portal on Azure. Lead developer in a 4-member team, reviewing the team's PRs, mentoring 5+ interns, with 3 associates under day-to-day guidance. Built LLM-based compliance automation agents for HIPAA, GDPR, and DPDP, handling 1,000+ policy assessments monthly, with evaluation pipelines that reduced false positives by 20%. Each policy is checked against cited evidence and a confidence score.</li>
+            <li><strong>Architecture.</strong> Designed the Hub workflow from source ingestion through publishing. Built the <strong>multi-agent orchestration with LangChain and CrewAI</strong>, with specialised agents for validation, compliance checks and automated decisions across 10+ business rules. The workflow preserves <strong>source lineage and requires steward approval</strong> before publication.</li>
+            <li><strong>Product and model ownership.</strong> Own the Hub’s product direction across Connect, Profile, Cleanse, Harmonize and Publish. Lead <strong>COSMO AI model development</strong> in a four-member team.</li>
+            <li><strong>Shipped Hybrid Entity Matching</strong>, entity resolution, to production. Assessed 100,000 records, <strong>auto-matched 90,000</strong>, and <strong>routed 10,000 for human review</strong>. The matcher proposes links, stewards make merge decisions. Built on fuzzy matching, Damerau-Levenshtein distance, and international address validation across 50+ countries.</li>
+            <li>Engineered an <strong>OCR plus LLM plus RAG pipeline</strong> using FastAPI, LangChain, and FAISS to convert <strong>22,000+ unstructured documents</strong> into structured MDM entities (document-ingest load, end-to-end): supports <strong>50+ concurrent requests with under 500ms P95 latency</strong>.</li>
+            <li><strong>AI lead for all 12 DI Labs AI engagements</strong>, including Sovereign AI on Huawei MaaS with live read-only SAP and Salesforce access, source citations, and client-controlled access. Fine-tuned <strong>Llama 4 Maverick with QLoRA</strong>, then paired with RAG for domain-specific retrieval. <strong>Search accuracy +50%, relevance 95%</strong>.</li>
+            <li>Built <strong>10+ accelerators</strong> and authored <strong>40+ whitepapers</strong>, and built the DI Labs Portal on Azure. Lead developer in a 4-member team, reviewing the team's PRs, mentoring 5+ interns, with 3 associates under day-to-day guidance. Built <strong>LLM-based compliance automation agents</strong> for HIPAA, GDPR, and DPDP, handling 1,000+ policy assessments monthly, with evaluation pipelines that <strong>reduced false positives by 20%</strong>. Each policy is checked against cited evidence and a confidence score.</li>
           </ul>
           <div class="meta-row" style="margin-top:14px"><span>POC to production: 2 to 4 weeks</span></div>
         </div>
@@ -633,48 +752,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
         <div class="when">Jul 2024 – Feb 2025</div>
         <div>
           <h3>Research Data Scientist</h3>
-          <p class="org">University of Leeds · Part-time · Leeds, UK</p>
+          <p class="org"><span class="org-label"><img class="org-icon" src="assets/brands/leeds.png" alt="" width="18" height="18" decoding="async" loading="lazy">University of Leeds</span> · Part-time · Leeds, UK</p>
           <ul>
-            <li>This role was part-time, which is why it overlaps the start at DatAInfa in Oct 2024.</li>
-            <li>Led development of a <strong>synthetic blood transfusion dataset for the NHS Blood Transfusion unit</strong>, on a programme funded by a <strong>£1.5M NIHR grant</strong> (programme funding for the work, not a personal award), collaborating with University of Oxford clinicians, doctors and project managers: <strong>50,000+ anonymised records</strong> using statistical and Deep Learning models.</li>
+            <li>Led development of a <strong>synthetic blood transfusion dataset for the <span class="org-label"><img class="org-icon org-icon-wide" src="assets/brands/nhs.png" alt="" width="27" height="18" decoding="async" loading="lazy">NHS</span> Blood Transfusion unit</strong>, on a programme funded by a <strong>£1.5M NIHR grant</strong> (programme funding for the work, not a personal award), collaborating with University of Oxford clinicians, doctors and project managers: <strong>50,000+ anonymised records</strong> using statistical and Deep Learning models.</li>
             <li>The synthetic data achieved a <strong>95% statistical match</strong> to the source data. That is a statistical comparison of the synthetic dataset, not a clinical validation.</li>
             <li>Embedded clinical insights into data pipelines to simulate real-world transfusion scenarios, adverse reactions and blood product usage, under strict privacy safeguards and NHS governance standards.</li>
             <li>Built an <strong>open-source tool adopted by cross-functional teams</strong> to generate and validate synthetic data, enabling ethical research into rare transfusion outcomes without compromising patient confidentiality.</li>
           </ul>
         </div>
       </div>
-      <div class="job">
-        <div class="when">Apr 2023 – Sep 2023</div>
+      <article class="job company-job" id="informatica" aria-labelledby="informatica-title">
+        <div class="when">Jan 2020 – Sep 2023</div>
         <div>
-          <h3>Data Consultant</h3>
-          <p class="org">Informatica</p>
-          <ul><li>Data engineering and consulting on enterprise master data programmes. Part of 3 years 9 months at Informatica in total.</li></ul>
+          <div class="company-heading">
+            <svg class="stack-logo" viewBox="0 0 31 30" aria-hidden="true" focusable="false"><path d="M14.1345 17.5471L22.9192 22.4647L23.2492 18.7242L20.8124 16.1279L17.2094 15.5338L14.1345 17.5471Z" fill="#FF4D00"/>
+<path d="M15.6143 0.549561L22.9192 22.4644L30.2242 15.1595L15.6143 0.549561Z" fill="#FF7D00"/>
+<path d="M14.4426 12.156L14.1345 17.5467L25.3615 15.1594L14.4426 12.156Z" fill="#001AFF"/>
+<path d="M1.01001 15.1593L8.81003 22.9593L10.2622 21.0121L9.99818 18.6743L6.41721 16.353L1.01001 15.1593Z" fill="#E23400"/>
+<path d="M14.8278 1.34155L1.01001 15.1594L9.99818 18.6743L14.8278 1.34155Z" fill="#FF4D00"/>
+<path d="M9.99773 18.6747L8.80957 22.9597L15.614 29.7696L22.0168 23.3723L9.99773 18.6747Z" fill="#FF7D00"/></svg>
+            <h3 id="informatica-title">Informatica</h3>
+            <span>3 years 9 months</span>
+          </div>
+          <ol class="company-roles" role="list">
+            <li>
+              <div class="company-role-heading"><h4>Data Consultant</h4><span>Apr 2023 – Sep 2023</span></div>
+              <p>Delivered data engineering and consulting on enterprise master data programmes.</p>
+            </li>
+            <li>
+              <div class="company-role-heading"><h4>Associate Consultant</h4><span>Aug 2020 – Apr 2023</span></div>
+              <p>Built the <strong>MDM Healthcheck Tool</strong> to assess system health, report configuration issues and recommend fixes. Used <strong>Java</strong> for the application, <strong>Groovy</strong> for rule generation, <strong>Python</strong> for recommendations, and the <strong>DTE Engine</strong> for reports. The reports guided implementation fixes.</p>
+            </li>
+            <li>
+              <div class="company-role-heading"><h4>Intern, Master Data Management</h4><span>Jan 2020 – Jul 2020</span></div>
+              <p>Worked on an MDM project using <strong>Informatica MDM Multi-Domain Edition</strong> to connect systems and information across the business.</p>
+            </li>
+          </ol>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">Aug 2020 – Apr 2023</div>
-        <div>
-          <h3>Associate Consultant</h3>
-          <p class="org">Informatica</p>
-          <ul>
-            <li>Built the <strong>MDM Healthcheck Tool</strong> to assess MDM system health, reporting on configuration and giving implementation recommendations.</li>
-            <li>Built with Java for the application, Groovy for rule generation, Python for recommendations and the DTE Engine for report generation, then used the reports to guide implementation fixes.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">Jan 2020 – Jul 2020</div>
-        <div>
-          <h3>Intern, Master Data Management</h3>
-          <p class="org">Informatica</p>
-          <ul><li>Worked on an MDM project using Informatica MDM Multi-Domain Edition, binding systems and information together across the business.</li></ul>
-        </div>
-      </div>
+      </article>
       <div class="job">
         <div class="when">Jun 2018 – Jul 2018</div>
         <div>
           <h3>Summer School</h3>
-          <p class="org">IIT Delhi</p>
+          <p class="org"><span class="org-label"><img class="org-icon org-icon-institution" src="assets/brands/iit-delhi.png" alt="" width="34" height="34" decoding="async" loading="lazy">IIT Delhi</span></p>
           <ul><li>Developed a real-time multi-person recognition and tracking system for CCTV footage using machine learning, built as a prototype inference pipeline.</li></ul>
         </div>
       </div>
@@ -683,18 +803,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <div class="panel">
         <h3>Education</h3>
         <ul>
-          <li><strong>MSc Data Science and Analytics, Distinction</strong> · University of Leeds</li>
-          <li><strong>BE Computer Science, CGPA 9.2</strong> · KLE Technological University</li>
+          <li><strong>MSc Data Science and Analytics, Distinction</strong> · <span class="org-label"><img class="org-icon" src="assets/brands/leeds.png" alt="" width="18" height="18" decoding="async" loading="lazy">University of Leeds</span></li>
+          <li><strong>BE Computer Science, CGPA 9.2</strong> · <span class="org-label"><img class="org-icon org-icon-institution" src="assets/brands/kle.png" alt="" width="34" height="34" decoding="async" loading="lazy">KLE Technological University</span></li>
         </ul>
       </div>
       <div class="panel">
         <h3>Certifications</h3>
         <ul>
-          <li>AWS Certified Machine Learning, Specialty</li>
-          <li>Microsoft Azure Machine Learning, Specialty</li>
+          <li><span class="org-label"><img class="org-icon org-icon-wide" src="assets/brands/aws.svg" alt="" width="27" height="18" decoding="async" loading="lazy">AWS</span> Certified Machine Learning, Specialty</li>
+          <li><span class="org-label"><img class="org-icon" src="assets/brands/azure.svg" alt="" width="18" height="18" decoding="async" loading="lazy">Microsoft Azure</span> Machine Learning, Specialty</li>
           <li>Generative AI with Large Language Models</li>
           <li>Deep Learning Specialization</li>
-          <li>Architecting with Google Kubernetes Engine: Foundations · JNCIA-Junos</li>
+          <li>Architecting with <span class="org-label"><img class="org-icon" src="assets/brands/google-cloud.svg" alt="" width="18" height="18" decoding="async" loading="lazy">Google Kubernetes Engine</span>: Foundations · JNCIA-Junos</li>
         </ul>
       </div>
     </div>
@@ -722,21 +842,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <h2>The stack, layered the way the systems are</h2>
       <p>Entity resolution, master data management, data governance, human-in-the-loop, RAG, multi-agent orchestration, evaluation.</p>
     </div>
+    <!-- Logos from Lobe Icons, Devicon, Informatica and the existing architecture assets. -->
     <div class="skill-grid">
-      <div class="skill-card"><h3>Agentic AI &amp; LLMs</h3><div class="chips"><span>LangChain</span><span>CrewAI</span><span>Multi-agent orchestration</span><span>Llama 4 fine-tuning</span><span>QLoRA / LoRA / PEFT</span><span>Prompt engineering</span></div></div>
+      <div class="skill-card"><h3>Agentic AI &amp; LLMs</h3><div class="chips"><span><svg class="stack-logo stack-logo-langchain" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.531 15.976a7.534 7.534 0 000-10.651L2.206 0A7.537 7.537 0 000 5.326c0 1.996.794 3.913 2.206 5.325l5.325 5.325zM18.674 16.469a7.535 7.535 0 00-10.65 0l5.325 5.325a7.536 7.536 0 0010.651 0l-5.326-5.325zM2.218 21.782a7.536 7.536 0 005.326 2.206v-7.531H.012c0 1.996.795 3.914 2.206 5.325zM20.73 8.595a7.534 7.534 0 00-10.651.001l5.325 5.326 5.326-5.327z" fill="#7FC8FF"></path></svg>LangChain</span><span><svg class="stack-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.41 10.783a2.753 2.753 0 012.471 1.355c.483.806.622 1.772.385 2.68l-.136.522a9.994 9.994 0 01-3.156 5.058c-.605.517-1.283 1.062-2.083 1.524l-.028.017c-.402.232-.884.511-1.398.756-1.19.602-2.475.997-3.798 1.167-.854.111-1.716.155-2.577.132H9.072a8.588 8.588 0 01-5.046-1.87l-.012-.01-.012-.01A8.024 8.024 0 011.22 17.42a10.916 10.916 0 01-.102-3.779A15.622 15.622 0 012.88 8.4a21.758 21.758 0 012.432-3.678 15.44 15.44 0 013.56-3.182A9.958 9.958 0 0112.44.104h.004l.003-.002c2.057-.384 3.743.374 5.024 1.26a8.28 8.28 0 012.395 2.513l.024.04.023.042a5.474 5.474 0 01.508 4.012c-.239.97-.577 1.914-1.01 2.814z" fill="#461816"></path><path d="M18.861 13.165a.748.748 0 011.256.031c.199.332.256.73.159 1.103l-.137.522a7.936 7.936 0 01-2.504 4.014c-.572.49-1.138.939-1.774 1.306-.427.247-.857.496-1.303.707a9.628 9.628 0 01-3.155.973 14.33 14.33 0 01-2.257.116 6.531 6.531 0 01-3.837-1.422 5.967 5.967 0 01-2.071-3.494 8.859 8.859 0 01-.085-3.08 13.56 13.56 0 011.54-4.568 19.701 19.701 0 012.212-3.348 13.382 13.382 0 013.088-2.76 7.9 7.9 0 012.832-1.14c1.307-.245 2.434.207 3.481.933a6.222 6.222 0 011.806 1.892c.423.767.536 1.668.314 2.515a12.394 12.394 0 01-.99 2.67l-.223.497c-.321.713-.642 1.426-.97 2.137a.762.762 0 01-.97.467 3.39 3.39 0 01-2.283-2.49c-.095-.83.04-1.669.39-2.426.288-.746.61-1.477.933-2.208l.248-.563a.53.53 0 00-.204-.742 2.35 2.35 0 00-1.2.702 25.291 25.291 0 00-1.614 1.767 21.561 21.561 0 00-2.619 4.184 7.59 7.59 0 00-.816 2.753 7.042 7.042 0 00.07 2.219 2.055 2.055 0 001.934 1.715c1.801.1 3.59-.363 5.116-1.328.582-.4 1.141-.831 1.675-1.294.752-.71 1.376-1.519 1.958-2.36z" fill="#fff"></path></svg>CrewAI</span><span>Multi-agent orchestration</span><span><svg class="stack-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.897 4h-.024l-.031 2.615h.022c1.715 0 3.046 1.357 5.94 6.246l.175.297.012.02 1.62-2.438-.012-.019a48.763 48.763 0 00-1.098-1.716 28.01 28.01 0 00-1.175-1.629C10.413 4.932 8.812 4 6.896 4z" fill="url(#lobe-icons-meta-0-_R_0_)"></path><path d="M6.873 4C4.95 4.01 3.247 5.258 2.02 7.17a4.352 4.352 0 00-.01.017l2.254 1.231.011-.017c.718-1.083 1.61-1.774 2.568-1.785h.021L6.896 4h-.023z" fill="url(#lobe-icons-meta-1-_R_0_)"></path><path d="M2.019 7.17l-.011.017C1.2 8.447.598 9.995.274 11.664l-.005.022 2.534.6.004-.022c.27-1.467.786-2.828 1.456-3.845l.011-.017L2.02 7.17z" fill="url(#lobe-icons-meta-2-_R_0_)"></path><path d="M2.807 12.264l-2.533-.6-.005.022c-.177.918-.267 1.851-.269 2.786v.023l2.598.233v-.023a12.591 12.591 0 01.21-2.44z" fill="url(#lobe-icons-meta-3-_R_0_)"></path><path d="M2.677 15.537a5.462 5.462 0 01-.079-.813v-.022L0 14.468v.024a8.89 8.89 0 00.146 1.652l2.535-.585a4.106 4.106 0 01-.004-.022z" fill="url(#lobe-icons-meta-4-_R_0_)"></path><path d="M3.27 16.89c-.284-.31-.484-.756-.589-1.328l-.004-.021-2.535.585.004.021c.192 1.01.568 1.85 1.106 2.487l.014.017 2.018-1.745a2.106 2.106 0 01-.015-.016z" fill="url(#lobe-icons-meta-5-_R_0_)"></path><path d="M10.78 9.654c-1.528 2.35-2.454 3.825-2.454 3.825-2.035 3.2-2.739 3.917-3.871 3.917a1.545 1.545 0 01-1.186-.508l-2.017 1.744.014.017C2.01 19.518 3.058 20 4.356 20c1.963 0 3.374-.928 5.884-5.33l1.766-3.13a41.283 41.283 0 00-1.227-1.886z" fill="#0082FB"></path><path d="M13.502 5.946l-.016.016c-.4.43-.786.908-1.16 1.416.378.483.768 1.024 1.175 1.63.48-.743.928-1.345 1.367-1.807l.016-.016-1.382-1.24z" fill="url(#lobe-icons-meta-6-_R_0_)"></path><path d="M20.918 5.713C19.853 4.633 18.583 4 17.225 4c-1.432 0-2.637.787-3.723 1.944l-.016.016 1.382 1.24.016-.017c.715-.747 1.408-1.12 2.176-1.12.826 0 1.6.39 2.27 1.075l.015.016 1.589-1.425-.016-.016z" fill="#0082FB"></path><path d="M23.998 14.125c-.06-3.467-1.27-6.566-3.064-8.396l-.016-.016-1.588 1.424.015.016c1.35 1.392 2.277 3.98 2.361 6.971v.023h2.292v-.022z" fill="url(#lobe-icons-meta-7-_R_0_)"></path><path d="M23.998 14.15v-.023h-2.292v.022c.004.14.006.282.006.424 0 .815-.121 1.474-.368 1.95l-.011.022 1.708 1.782.013-.02c.62-.96.946-2.293.946-3.91 0-.083 0-.165-.002-.247z" fill="url(#lobe-icons-meta-8-_R_0_)"></path><path d="M21.344 16.52l-.011.02c-.214.402-.519.67-.917.787l.778 2.462a3.493 3.493 0 00.438-.182 3.558 3.558 0 001.366-1.218l.044-.065.012-.02-1.71-1.784z" fill="url(#lobe-icons-meta-9-_R_0_)"></path><path d="M19.92 17.393c-.262 0-.492-.039-.718-.14l-.798 2.522c.449.153.927.222 1.46.222.492 0 .943-.073 1.352-.215l-.78-2.462c-.167.05-.341.075-.517.073z" fill="url(#lobe-icons-meta-10-_R_0_)"></path><path d="M18.323 16.534l-.014-.017-1.836 1.914.016.017c.637.682 1.246 1.105 1.937 1.337l.797-2.52c-.291-.125-.573-.353-.9-.731z" fill="url(#lobe-icons-meta-11-_R_0_)"></path><path d="M18.309 16.515c-.55-.642-1.232-1.712-2.303-3.44l-1.396-2.336-.011-.02-1.62 2.438.012.02.989 1.668c.959 1.61 1.74 2.774 2.493 3.585l.016.016 1.834-1.914a2.353 2.353 0 01-.014-.017z" fill="url(#lobe-icons-meta-12-_R_0_)"></path><defs><linearGradient id="lobe-icons-meta-0-_R_0_" x1="75.897%" x2="26.312%" y1="89.199%" y2="12.194%"><stop offset=".06%" stop-color="#0867DF"></stop><stop offset="45.39%" stop-color="#0668E1"></stop><stop offset="85.91%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-1-_R_0_" x1="21.67%" x2="97.068%" y1="75.874%" y2="23.985%"><stop offset="13.23%" stop-color="#0064DF"></stop><stop offset="99.88%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-2-_R_0_" x1="38.263%" x2="60.895%" y1="89.127%" y2="16.131%"><stop offset="1.47%" stop-color="#0072EC"></stop><stop offset="68.81%" stop-color="#0064DF"></stop></linearGradient><linearGradient id="lobe-icons-meta-3-_R_0_" x1="47.032%" x2="52.15%" y1="90.19%" y2="15.745%"><stop offset="7.31%" stop-color="#007CF6"></stop><stop offset="99.43%" stop-color="#0072EC"></stop></linearGradient><linearGradient id="lobe-icons-meta-4-_R_0_" x1="52.155%" x2="47.591%" y1="58.301%" y2="37.004%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#007CF6"></stop></linearGradient><linearGradient id="lobe-icons-meta-5-_R_0_" x1="37.689%" x2="61.961%" y1="12.502%" y2="63.624%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-6-_R_0_" x1="34.808%" x2="62.313%" y1="68.859%" y2="23.174%"><stop offset="27.99%" stop-color="#007FF8"></stop><stop offset="91.41%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-7-_R_0_" x1="43.762%" x2="57.602%" y1="6.235%" y2="98.514%"><stop offset="0%" stop-color="#0082FB"></stop><stop offset="99.95%" stop-color="#0081FA"></stop></linearGradient><linearGradient id="lobe-icons-meta-8-_R_0_" x1="60.055%" x2="39.88%" y1="4.661%" y2="69.077%"><stop offset="6.19%" stop-color="#0081FA"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-9-_R_0_" x1="30.282%" x2="61.081%" y1="59.32%" y2="33.244%"><stop offset="0%" stop-color="#027AF3"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-10-_R_0_" x1="20.433%" x2="82.112%" y1="50.001%" y2="50.001%"><stop offset="0%" stop-color="#0377EF"></stop><stop offset="99.94%" stop-color="#0279F1"></stop></linearGradient><linearGradient id="lobe-icons-meta-11-_R_0_" x1="40.303%" x2="72.394%" y1="35.298%" y2="57.811%"><stop offset=".19%" stop-color="#0471E9"></stop><stop offset="100%" stop-color="#0377EF"></stop></linearGradient><linearGradient id="lobe-icons-meta-12-_R_0_" x1="32.254%" x2="68.003%" y1="19.719%" y2="84.908%"><stop offset="27.65%" stop-color="#0867DF"></stop><stop offset="100%" stop-color="#0471E9"></stop></linearGradient></defs></svg>Llama 4 fine-tuning</span><span>QLoRA / LoRA / PEFT</span><span>Prompt engineering</span></div></div>
       <div class="skill-card"><h3>Retrieval &amp; data</h3><div class="chips"><span>RAG</span><span>FAISS</span><span>OCR + LLM pipelines</span><span>Fuzzy matching</span><span>Damerau-Levenshtein</span><span>Jaro-Winkler</span><span>Entity resolution</span></div></div>
-      <div class="skill-card"><h3>Engineering &amp; platforms</h3><div class="chips"><span>FastAPI</span><span>Python</span><span>Java</span><span>Azure</span><span>SAP</span><span>Salesforce</span><span>Huawei MaaS</span><span>Informatica MDM</span></div></div>
+      <div class="skill-card"><h3>Engineering &amp; platforms</h3><div class="chips"><span><svg class="stack-logo" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><path d="M56.813 127.586c-1.903-.227-3.899-.52-4.434-.652a48.078 48.078 0 00-2.375-.5 36.042 36.042 0 01-2.703-.633c-4.145-1.188-4.442-1.285-7.567-2.563-2.875-1.172-8.172-3.91-9.984-5.156-.496-.344-.96-.621-1.031-.621-.07 0-1.23-.816-2.578-1.813-8.57-6.343-15.004-14.043-19.653-23.527-.8-1.629-1.453-3.074-1.453-3.21 0-.134-.144-.505-.32-.817-.363-.649-.88-2.047-1.297-3.492a20.047 20.047 0 00-.625-1.813c-.195-.46-.352-1.02-.352-1.246 0-.227-.195-.965-.433-1.645-.238-.675-.43-1.472-.43-1.77 0-.296-.187-1.32-.418-2.276C.598 73.492 0 67.379 0 63.953c0-3.422.598-9.535 1.16-11.894.23-.957.418-2 .418-2.32 0-.321.145-.95.32-1.4.18-.448.41-1.253.516-1.788.11-.535.36-1.457.563-2.055l.59-1.726c.433-1.293.835-2.387 1.027-2.813.11-.238.539-1.21.957-2.16.676-1.535 2.125-4.43 2.972-5.945.309-.555.426-.739 2.098-3.352 2.649-4.148 7.176-9.309 11.39-12.988 1.485-1.297 6.446-5.063 6.669-5.063.062 0 .53-.281 1.043-.625 1.347-.902 2.668-1.668 4.39-2.531a53.06 53.06 0 001.836-.953c.285-.164.82-.41 3.567-1.64.605-.27 1.257-.516 3.136-1.173.414-.144 1.246-.449 1.84-.672.598-.222 1.301-.406 1.563-.406.258 0 .937-.18 1.508-.402.57-.223 1.605-.477 2.304-.563.696-.082 1.621-.277 2.055-.43.43-.148 1.61-.34 2.621-.425a72.572 72.572 0 003.941-.465c2.688-.394 8.532-.394 11.192 0a75.02 75.02 0 003.781.445c.953.079 2.168.278 2.703.442.535.16 1.461.36 2.055.433.594.079 1.594.325 2.222.551.63.23 1.344.414 1.59.414s.754.137 1.125.309c.375.168 1.168.449 1.766.625.594.18 1.613.535 2.27.797.652.261 1.527.605 1.945.761.77.29 6.46 3.137 7.234 3.622 6.281 3.917 9.512 6.476 13.856 10.964 5.238 5.414 8.715 10.57 12.254 18.16.25.536.632 1.329.851 1.758.215.434.395.942.395 1.13 0 .19.18.76.402 1.269.602 1.383 1.117 2.957 1.36 4.16.12.59.343 1.32.495 1.621.153.3.332 1.063.403 1.688.07.624.277 1.648.453 2.269 1.02 3.531 1.527 13.934.91 18.535-.183 1.367-.39 3.02-.46 3.672-.118 1.117-.708 4.004-1.212 5.945l-.52 2.055c-.98 3.957-3.402 9.594-6.359 14.809-1.172 2.07-5.101 7.668-5.843 8.324-.067.058-.399.45-.735.863-.336.418-1.414 1.586-2.39 2.594-4.301 4.441-7.77 7.187-13.86 10.969-.722.449-6.847 3.441-7.992 3.906-.594.238-1.586.64-2.203.89-.613.247-1.297.454-1.512.458-.215.003-.781.195-1.258.425-.476.23-1.082.422-1.351.426-.266.004-1.043.192-1.727.418-.683.23-1.633.477-2.11.55-.476.075-1.495.278-2.269.45-.773.172-3.11.508-5.187.746a59.06 59.06 0 01-13.945-.031zm4.703-12.5c.3-.234.609-.7.691-1.027.18-.723 29.234-58.97 29.781-59.7.461-.617.504-1.605.082-1.953-.222-.187-3.004-.246-10.43-.234-5.57.012-10.253.016-10.406.012-.226-.008-.273-3.73-.25-19.672.016-10.817-.035-19.766-.113-19.89-.078-.126-.383-.227-.68-.227-.418 0-.613.18-.87.808-.485 1.168-1.825 3.82-8.348 16.485a3554.569 3554.569 0 00-4.055 7.89c-1.156 2.262-2.98 5.813-4.047 7.89a8751.248 8751.248 0 00-8.598 16.759c-4.933 9.636-5.53 10.785-5.742 11.039-.41.496-.633 1.64-.402 2.07.21.394.629.41 11.043.394 5.953-.007 10.863.024 10.914.07.137.141.086 37.31-.055 38.196-.093.582-.031.89.235 1.156.46.461.586.457 1.25-.066zm0 0" fill="#049688"/></svg>FastAPI</span><span><svg class="stack-logo" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><linearGradient id="python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/><path fill="url(#python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/><radialGradient id="python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498"/><stop offset="1" stop-color="#7F7F7F" stop-opacity="0"/></radialGradient><path opacity=".444" fill="url(#python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"/></svg>Python</span><span><svg class="stack-logo" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg>Java</span><span><svg class="stack-logo" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><defs><linearGradient id="azure-original-a" x1="60.919" y1="9.602" x2="18.667" y2="134.423" gradientUnits="userSpaceOnUse"><stop stop-color="#114A8B"/><stop offset="1" stop-color="#0669BC"/></linearGradient><linearGradient id="azure-original-b" x1="74.117" y1="67.772" x2="64.344" y2="71.076" gradientUnits="userSpaceOnUse"><stop stop-opacity=".3"/><stop offset=".071" stop-opacity=".2"/><stop offset=".321" stop-opacity=".1"/><stop offset=".623" stop-opacity=".05"/><stop offset="1" stop-opacity="0"/></linearGradient><linearGradient id="azure-original-c" x1="68.742" y1="5.961" x2="115.122" y2="129.525" gradientUnits="userSpaceOnUse"><stop stop-color="#3CCBF4"/><stop offset="1" stop-color="#2892DF"/></linearGradient></defs><path d="M46.09.002h40.685L44.541 125.137a6.485 6.485 0 01-6.146 4.413H6.733a6.482 6.482 0 01-5.262-2.699 6.474 6.474 0 01-.876-5.848L39.944 4.414A6.488 6.488 0 0146.09 0z" fill="url(#azure-original-a)" transform="translate(.587 4.468) scale(.91904)"/><path d="M97.28 81.607H37.987a2.743 2.743 0 00-1.874 4.751l38.1 35.562a5.991 5.991 0 004.087 1.61h33.574z" fill="#0078d4"/><path d="M46.09.002A6.434 6.434 0 0039.93 4.5L.644 120.897a6.469 6.469 0 006.106 8.653h32.48a6.942 6.942 0 005.328-4.531l7.834-23.089 27.985 26.101a6.618 6.618 0 004.165 1.519h36.396l-15.963-45.616-46.533.011L86.922.002z" fill="url(#azure-original-b)" transform="translate(.587 4.468) scale(.91904)"/><path d="M98.055 4.408A6.476 6.476 0 0091.917.002H46.575a6.478 6.478 0 016.137 4.406l39.35 116.594a6.476 6.476 0 01-6.137 8.55h45.344a6.48 6.48 0 006.136-8.55z" fill="url(#azure-original-c)" transform="translate(.587 4.468) scale(.91904)"/></svg>Azure</span><span><img class="stack-logo stack-logo-wide" src="assets/cosmo-architecture/media-2340822c4112afdc.webp" alt="" width="30" height="19" loading="lazy">SAP</span><span><img class="stack-logo stack-logo-wide" src="assets/cosmo-architecture/media-d854c1c6a3e4be6e.webp" alt="" width="30" height="19" loading="lazy">Salesforce</span><span><svg class="stack-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.341 17.042s.062-.061 0-.061C7.516 10.902 3.646 6.22 3.646 6.22S1.557 8.168 1.68 10.174c.061 1.52 1.228 2.37 1.228 2.37 1.843 1.763 6.266 4.012 7.31 4.499h.123zm-.737 1.52c0-.061-.123-.061-.123-.061l-7.371.243c.798 1.398 2.15 2.492 3.563 2.188.983-.243 3.194-1.763 3.87-2.25.123-.12.061-.12.061-.12zm.123-.67c.062-.06 0-.12 0-.12C6.471 15.581.206 12.3.206 12.3c-.553 1.763.184 3.161.184 3.161.798 1.702 2.334 2.189 2.334 2.189.676.303 1.413.303 1.413.303h5.529c.061 0 .061-.06.061-.06zm.492-14.831c-.308 0-1.168.243-1.168.243-1.965.486-2.395 2.249-2.395 2.249-.369 1.094 0 2.31 0 2.31.675 2.857 3.87 7.598 4.545 8.57l.062.062c.061 0 .061-.061.061-.061C12.43 5.796 10.22 3.06 10.22 3.06zm2.457 13.373c.061 0 .123-.061.123-.061.737-1.033 3.87-5.714 4.545-8.57 0 0 .369-1.399 0-2.31 0 0-.491-1.764-2.457-2.25 0 0-.553-.121-1.167-.243 0 0-2.211 2.796-1.106 13.312 0 .122.062.122.062.122zm1.72 2.067s-.062 0-.062.06v.122c.738.486 2.826 2.006 3.87 2.249 0 0 1.905.669 3.563-2.188l-7.371-.243zm9.398-6.261s-6.265 3.343-9.521 5.531c0 0-.062.06-.062.122 0 0 0 .06.062.06h5.651s.553 0 1.29-.303c0 0 1.536-.487 2.396-2.25 0-.06.737-1.458.184-3.16zM13.66 17.042s.061.06.122 0c1.045-.547 5.468-2.736 7.31-4.499 0 0 1.168-.911 1.23-2.37.122-2.067-1.967-3.951-1.967-3.951s-3.87 4.559-6.695 10.698c0 0-.062.06 0 .122z" fill="#C7000B"></path></svg>Huawei MaaS</span><span><svg class="stack-logo" viewBox="0 0 31 30" aria-hidden="true" focusable="false"><path d="M14.1345 17.5471L22.9192 22.4647L23.2492 18.7242L20.8124 16.1279L17.2094 15.5338L14.1345 17.5471Z" fill="#FF4D00"/>
+<path d="M15.6143 0.549561L22.9192 22.4644L30.2242 15.1595L15.6143 0.549561Z" fill="#FF7D00"/>
+<path d="M14.4426 12.156L14.1345 17.5467L25.3615 15.1594L14.4426 12.156Z" fill="#001AFF"/>
+<path d="M1.01001 15.1593L8.81003 22.9593L10.2622 21.0121L9.99818 18.6743L6.41721 16.353L1.01001 15.1593Z" fill="#E23400"/>
+<path d="M14.8278 1.34155L1.01001 15.1594L9.99818 18.6743L14.8278 1.34155Z" fill="#FF4D00"/>
+<path d="M9.99773 18.6747L8.80957 22.9597L15.614 29.7696L22.0168 23.3723L9.99773 18.6747Z" fill="#FF7D00"/></svg>Informatica MDM</span></div></div>
       <div class="skill-card"><h3>Governance &amp; evaluation</h3><div class="chips"><span>Human-in-the-loop stewardship</span><span>Lineage &amp; audit trails</span><span>Evaluation pipelines</span><span>HIPAA / GDPR / DPDP</span><span>Master data management</span><span>Data quality &amp; profiling</span><span>Synthetic data</span><span>Privacy by design</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="recognition">
-  <div class="wrap">
-    <div class="award">
-      <p class="kicker">Recognition</p>
-      <h3>Technical Champion Award, DI Euphoria, December 2025</h3>
-      <p>Awarded for AI Agents work at DatAInfa's anniversary event, where I presented on AI agents. I have also delivered a 3-hour AI and ML Crash Course and co-hosted a DPDP (Digital Personal Data Protection) webinar with Informatica.</p>
     </div>
   </div>
 </section>
@@ -746,10 +862,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     <div class="contact">
       <p class="kicker">Contact</p>
       <h2>Building production AI, or evaluating governed data workflows?</h2>
-      <p>I lead the Data Foundation Hub at DatAInfa in Bengaluru, with COSMO AI running inside it, and I write and teach on production LLM systems, multi-agent design and governed data. The best way to reach me is LinkedIn.</p>
+      <p>I lead the Data Foundation Hub at <span class="org-label"><img class="org-icon" src="assets/brands/datainfa.png" alt="" width="18" height="18" decoding="async" loading="lazy">DatAInfa</span> in Bengaluru, with COSMO AI running inside it, and I write and teach on production LLM systems, multi-agent design and governed data. The best way to reach me is LinkedIn.</p>
       <a class="btn" href="https://www.linkedin.com/in/vvineethkumar/" target="_blank" rel="noopener">Message me on LinkedIn</a>
       <a class="btn ghost" href="https://github.com/VellalaVineethKumar" target="_blank" rel="noopener" style="margin-left:8px">GitHub</a>
-      <a class="btn ghost" href="https://di-labs.datainfa.com/data-foundation-hub/" target="_blank" rel="noopener" style="margin-left:8px">Data Foundation Hub at DI Labs</a>
+      <a class="btn ghost" href="https://di-labs.datainfa.com/data-foundation-hub/" target="_blank" rel="noopener" style="margin-left:8px">Data Foundation Hub at <span class="org-label"><img class="org-icon" src="assets/brands/di-labs.svg" alt="" width="18" height="18" decoding="async" loading="lazy">DI Labs</span></a>
     </div>
   </div>
 </section>
@@ -838,33 +954,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     new ResizeObserver(updateNavOffset).observe(nav);
   }
 
-  // The Hub and matching workflow each manage their own tab selection.
-  document.querySelectorAll("[data-stage-tabs]").forEach(function(stageList){
-    var tabs=Array.from(stageList.querySelectorAll('[role="tab"]'));
-    function selectTab(index){
-      stageList.style.setProperty("--active-step", index);
-      tabs.forEach(function(tab, tabIndex){
-        var selected=index===tabIndex;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex=selected?0:-1;
-        document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected;
-      });
-    }
-    tabs.forEach(function(tab, index){
-      tab.addEventListener("click", function(){selectTab(index);});
-      tab.addEventListener("keydown", function(event){
-        var nextIndex;
-        switch(event.key){
-          case "ArrowLeft": nextIndex=(index+tabs.length-1)%tabs.length; break;
-          case "ArrowRight": nextIndex=(index+1)%tabs.length; break;
-          case "Home": nextIndex=0; break;
-          case "End": nextIndex=tabs.length-1; break;
-          default: return;
-        }
-        event.preventDefault();
-        selectTab(nextIndex);
-        tabs[nextIndex].focus();
-      });
+  // Hub stage tabs
+  var tabs=Array.from(document.querySelectorAll(".step-btn"));
+  var stageList=document.querySelector(".steps");
+  function selectTab(selectedTab){
+    stageList.style.setProperty("--hub-step", tabs.indexOf(selectedTab));
+    tabs.forEach(function(tab){
+      var selected=tab===selectedTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex=selected?0:-1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected;
+    });
+  }
+  tabs.forEach(function(tab, index){
+    tab.addEventListener("click", function(){selectTab(tab);});
+    tab.addEventListener("keydown", function(event){
+      var nextIndex;
+      switch(event.key){
+        case "ArrowLeft": nextIndex=(index+tabs.length-1)%tabs.length; break;
+        case "ArrowRight": nextIndex=(index+1)%tabs.length; break;
+        case "Home": nextIndex=0; break;
+        case "End": nextIndex=tabs.length-1; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectTab(tabs[nextIndex]);
+      tabs[nextIndex].focus();
     });
   });
 
@@ -885,30 +1000,185 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     approveSample.textContent=approved?"Undo sample approval":"Approve sample";
   });
 
-  // Case filters
-  var fbtns=document.querySelectorAll(".filter-btn");
-  var cards=document.querySelectorAll(".case");
-  fbtns.forEach(function(btn){
-    btn.addEventListener("click",function(){
-      fbtns.forEach(function(x){x.setAttribute("aria-pressed","false")});
-      btn.setAttribute("aria-pressed","true");
-      var f=btn.getAttribute("data-filter");
-      cards.forEach(function(c){
-        c.style.display=(f==="all"||(" "+c.getAttribute("data-cat")+" ").indexOf(" "+f+" ")>-1)?"":"none";
-      });
-      // Hide a group heading when none of its cards are visible
-      var kids=document.getElementById("caseGrid").children;
-      for(var i=0;i<kids.length;i++){
-        if(kids[i].classList.contains("group-head")){
-          var vis=false;
-          for(var j=i+1;j<kids.length && !kids[j].classList.contains("group-head");j++){
-            if(kids[j].style.display!=="none"){vis=true;break;}
-          }
-          kids[i].style.display=vis?"":"none";
-        }
+  // Rotate project previews around the current case and reveal its full details.
+  var deck=document.getElementById("work-carousel");
+  var grid=document.getElementById("caseGrid");
+  var stage=deck.querySelector(".project-stage");
+  var category=document.getElementById("project-category");
+  var position=deck.querySelector(".project-position");
+  var announcement=document.getElementById("project-announcement");
+  var caseDialog=document.getElementById("case-dialog");
+  var caseStatus=document.getElementById("case-dialog-status");
+  var caseImage=caseDialog.querySelector(".case-dialog-image");
+  var caseScroll=caseDialog.querySelector(".case-dialog-scroll");
+  var caseContent=caseDialog.querySelector(".case-dialog-content");
+  var openedProject;
+  var caseHome;
+  var focusAfterClose=true;
+  var arrows=Array.from(deck.querySelectorAll("[data-project-step]"));
+  var group="";
+  var projects=[];
+  var visibleProjects=[];
+  var projectIndex=0;
+  var touchStart;
+  var ignoreClickUntil=0;
+
+  Array.from(grid.children).forEach(function(card){
+    if(card.classList.contains("group-head")){
+      group=card.textContent.trim();
+      card.hidden=true;
+      return;
+    }
+    var title=card.querySelector("h3").textContent;
+    var summary=card.querySelector("p").textContent;
+    var figure=card.querySelector(".figs");
+    var face=document.createElement("article");
+    face.className="project-face";
+    face.dataset.slot="off-right";
+    face.innerHTML='<img class="project-cover" alt="" decoding="async"><div class="project-face-body"><div class="project-face-copy"><span class="project-face-status"></span><h3></h3></div><p class="project-face-summary"></p><div class="project-face-foot"><p class="project-face-outcome"></p><span class="project-face-action">View project <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5m-7 0h7v7"/></svg></span></div></div><button type="button" class="project-face-open"></button>';
+    face.querySelector(".project-face-status").textContent=group;
+    face.querySelector("h3").textContent=title;
+    face.querySelector(".project-face-summary").textContent=summary;
+    face.querySelector(".project-face-outcome").textContent=figure?figure.firstChild.textContent.trim():"90,000 records auto-matched";
+    var button=face.querySelector("button");
+    var project={card:card,title:title,status:group,cover:card.dataset.cover,face:face,button:button,categories:card.dataset.cat.split(" ")};
+    button.addEventListener("click",function(){
+      if(performance.now()<ignoreClickUntil)return;
+      var index=visibleProjects.indexOf(project);
+      if(index===projectIndex){
+        openProject(project);
+      }else if(index>=0){
+        selectProject(index,true);
       }
     });
+    projects.push(project);
+    stage.append(face);
   });
+
+  function openProject(project){
+    if(openedProject)return;
+    openedProject=project;
+    focusAfterClose=true;
+    caseHome=document.createComment("Project returns here when the dialog closes");
+    project.card.before(caseHome);
+    var heading=project.card.querySelector("h3");
+    if(!heading.id)heading.id=project.card.id+"-title";
+    caseDialog.setAttribute("aria-labelledby",heading.id);
+    caseStatus.textContent=project.status;
+    caseImage.src=project.cover;
+    project.card.hidden=false;
+    caseContent.append(project.card);
+    caseDialog.showModal();
+    caseScroll.scrollTop=0;
+  }
+
+  document.getElementById("case-dialog-close").addEventListener("click",function(){caseDialog.close();});
+  caseDialog.addEventListener("click",function(event){
+    if(event.target===caseDialog){
+      caseDialog.close();
+    }else if(event.target.closest('a[href^="#"]')){
+      focusAfterClose=false;
+      caseDialog.close();
+    }
+  });
+  caseDialog.addEventListener("close",function(){
+    if(!openedProject)return;
+    var button=openedProject.button;
+    caseHome.replaceWith(openedProject.card);
+    openedProject=undefined;
+    if(focusAfterClose)button.focus({preventScroll:true});
+  });
+
+  function renderProjects(){
+    var active=visibleProjects[projectIndex];
+    var count=visibleProjects.length;
+    projects.forEach(function(project){
+      var index=visibleProjects.indexOf(project);
+      project.face.hidden=index<0;
+      project.card.hidden=project!==active && project!==openedProject;
+      if(index<0)return;
+      var offset=(index-projectIndex+count)%count;
+      var slot=offset===0?"current":offset===1?"next":offset===count-1?"previous":offset<count/2?"off-right":"off-left";
+      project.face.dataset.slot=slot;
+      project.face.inert=slot.startsWith("off");
+      if(!slot.startsWith("off")){
+        var cover=project.face.querySelector(".project-cover");
+        if(!cover.hasAttribute("src"))cover.src=project.cover;
+      }
+      project.button.tabIndex=slot==="current"?0:-1;
+      project.button.setAttribute("aria-label",(slot==="current"?"View project: ":"Select project: ")+project.title);
+      if(slot==="current"){
+        project.button.setAttribute("aria-haspopup","dialog");
+      }else{
+        project.button.removeAttribute("aria-haspopup");
+      }
+    });
+    arrows.forEach(function(arrow){arrow.disabled=count<2;});
+    position.textContent=(projectIndex+1)+" / "+count;
+    announcement.textContent=active.title+", "+(projectIndex+1)+" of "+count;
+  }
+
+  function selectProject(index,focus){
+    if(index===projectIndex)return;
+    projectIndex=index;
+    renderProjects();
+    if(focus)visibleProjects[index].button.focus({preventScroll:true});
+  }
+
+  function moveProject(step,focus){
+    var count=visibleProjects.length;
+    selectProject((projectIndex+step+count)%count,focus);
+  }
+
+  function filterProjects(){
+    visibleProjects=projects.filter(function(project){return category.value==="all"||project.categories.includes(category.value);});
+    projectIndex=0;
+    renderProjects();
+  }
+
+  category.addEventListener("change",filterProjects);
+  arrows.forEach(function(arrow){arrow.addEventListener("click",function(){moveProject(Number(arrow.dataset.projectStep),false);});});
+  deck.addEventListener("keydown",function(event){
+    if(event.target===category)return;
+    if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+      event.preventDefault();
+      moveProject(event.key==="ArrowLeft"?-1:1,event.target.classList.contains("project-face-open"));
+    }
+  });
+  stage.addEventListener("pointerdown",function(event){
+    if(event.pointerType==="mouse")return;
+    touchStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  stage.addEventListener("pointercancel",function(){touchStart=undefined;});
+  stage.addEventListener("pointerup",function(event){
+    if(!touchStart||event.pointerId!==touchStart.id)return;
+    var dx=event.clientX-touchStart.x;
+    var dy=event.clientY-touchStart.y;
+    touchStart=undefined;
+    if(Math.abs(dx)<=40||Math.abs(dx)<=Math.abs(dy)*1.5)return;
+    ignoreClickUntil=performance.now()+300;
+    moveProject(dx>0?-1:1,false);
+  });
+
+  function revealLinkedProject(){
+    var target=location.hash.slice(1);
+    if(!target)return;
+    var linked=projects.find(function(project){return project.card.id===target;});
+    if(!linked)return;
+    if(!visibleProjects.includes(linked)){
+      category.value="all";
+      filterProjects();
+    }
+    selectProject(visibleProjects.indexOf(linked),false);
+    deck.scrollIntoView({block:"start",behavior:"instant"});
+    openProject(linked);
+  }
+
+  grid.hidden=true;
+  deck.hidden=false;
+  filterProjects();
+  revealLinkedProject();
+  window.addEventListener("hashchange",revealLinkedProject);
 
   // Entity matching lab
   function norm(s){
