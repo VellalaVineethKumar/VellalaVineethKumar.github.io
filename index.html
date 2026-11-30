@@ -103,10 +103,10 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .hub-intro h2{margin:0;font-size:clamp(28px,4.4vw,49px);text-wrap:balance}
 .hub-intro p{margin:0;color:var(--muted);max-width:48ch}
 .hub-walkthrough{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(var(--step-count,5),minmax(0,1fr));position:relative;border-bottom:1px solid var(--line)}
 .steps::after{
-  content:"";position:absolute;bottom:-1px;left:0;width:20%;height:3px;background:var(--accent);
-  transform:translateX(calc(var(--hub-step,0)*100%));transition:transform 260ms cubic-bezier(.16,1,.3,1);pointer-events:none
+  content:"";position:absolute;bottom:-1px;left:0;width:calc(100% / var(--step-count,5));height:3px;background:var(--accent);
+  transform:translateX(calc(var(--active-step,0)*100%));transition:transform 260ms cubic-bezier(.16,1,.3,1);pointer-events:none
 }
 .step-btn{
   display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:64px;padding:8px 2px;border:0;
@@ -197,6 +197,36 @@ h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.025em;line-height:1.12;margin
 .case-metrics div:first-child{grid-column:1/-1}
 .case-metrics dd{margin:0;font:900 clamp(21px,2.7vw,34px)/1.1 "Libre Franklin",Helvetica,Arial,sans-serif;letter-spacing:-.025em}
 .case-metrics dt{margin-top:4px;color:var(--muted);font:600 13.5px/1.35 "Libre Franklin",Helvetica,Arial,sans-serif}
+.match-process{
+  grid-column:1/-1;--step-count:2;min-width:0;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface)
+}
+.case-feature .match-process-title{margin:0;padding:16px clamp(14px,2.5vw,24px);font-size:clamp(17px,2vw,22px);border-bottom:1px solid var(--line)}
+.match-process .step-btn{min-height:48px;padding:8px;border-radius:0;font-size:clamp(12px,2vw,15px)}
+.match-process :focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.match-panel:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.match-panel>div{min-width:0;padding:clamp(14px,2.5vw,24px)}
+.match-panel>div+div{background:var(--bg);border-inline-start:1px solid var(--line);border-end-end-radius:var(--radius)}
+.match-panel h5{font-size:15px;line-height:1.35;margin:0 0 8px}
+.match-panel dl{margin:0}
+.match-panel dl>div{padding:10px 0;border-bottom:1px solid var(--line)}
+.match-panel dl>div:first-child{border-top:1px solid var(--line)}
+.match-panel dt{font:700 13px/1.4 "Libre Franklin",sans-serif}
+.match-panel dd{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.match-panel .match-value{font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--ink)}
+.match-panel .match-note{max-width:52ch;margin:12px 0 0;font-size:14px}
+.match-note strong{color:var(--accent)}
+.match-panel mark{background:var(--accent-soft);color:var(--accent);padding:1px 3px;border-radius:3px}
+.match-stages{margin:0;padding-inline-start:24px;color:var(--muted)}
+.match-stages li{padding:8px 0 8px 8px;border-bottom:1px solid var(--line);font-size:15px}
+.match-stages li::marker{color:var(--accent);font:600 13px "IBM Plex Mono",monospace}
+.match-stages strong{display:block;color:var(--ink);font:700 13px/1.45 "Libre Franklin",sans-serif}
+.match-panel .match-gate{margin-top:14px;padding:10px 12px;border-radius:6px;background:var(--warn-bg);color:var(--ink)}
+.match-panel .match-gate strong{color:var(--warn)}
+@media (max-width:640px){
+  .match-panel:not([hidden]){grid-template-columns:1fr}
+  .match-panel>div+div{border-inline-start:0;border-top:1px solid var(--line);border-end-start-radius:var(--radius)}
+}
 .case:not(.case-feature) h3{font-size:17.5px;margin:10px 0 6px;letter-spacing:-.01em;line-height:1.3}
 .case p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.5}
 .case .figs{margin-top:auto;padding-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink);line-height:1.6}
@@ -332,7 +362,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <p>Follow one material record from a raw SAP extract to a publishable record. COSMO AI proposes changes inside the Hub, stewards approve them, and the source stays attached.</p>
     </div>
     <div class="hub-walkthrough">
-      <div class="steps" role="tablist" aria-label="Hub stages">
+      <div class="steps" role="tablist" aria-label="Hub stages" data-stage-tabs>
         <button class="step-btn" id="hub-tab-1" type="button" role="tab" aria-controls="hub-panel-1" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span>Connect</button>
         <button class="step-btn" id="hub-tab-2" type="button" role="tab" aria-controls="hub-panel-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Profile</button>
         <button class="step-btn" id="hub-tab-3" type="button" role="tab" aria-controls="hub-panel-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Cleanse</button>
@@ -502,10 +532,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     </div>
     <div class="cases" id="caseGrid">
       <h3 class="group-head">In production</h3>
-      <article class="case case-feature" data-cat="match">
+      <article class="case case-feature" id="hybrid-matching" data-cat="match">
         <div>
           <h3>Hybrid Entity Matching</h3>
-          <p>The production matcher combines candidate rules and semantic assessment to propose links between records. Data stewards make the merge decisions.</p>
+          <p>Rules find possible matches between records. Semantic assessment ranks the evidence, and data stewards decide whether to approve the proposed link.</p>
           <a class="btn" href="#lab">Try the matching lab</a>
         </div>
         <dl class="case-metrics">
@@ -513,6 +543,50 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
           <div><dt>Auto-matched</dt><dd>90,000</dd></div>
           <div><dt>Routed for steward review</dt><dd>10,000</dd></div>
         </dl>
+        <div class="match-process">
+          <h4 class="match-process-title">From candidate pair to approved link</h4>
+          <div class="steps" role="tablist" aria-label="Matching workflow" data-stage-tabs>
+            <button class="step-btn" id="match-tab-candidates" type="button" role="tab" aria-controls="match-panel-candidates" aria-selected="true" tabindex="0">Candidate generation</button>
+            <button class="step-btn" id="match-tab-decision" type="button" role="tab" aria-controls="match-panel-decision" aria-selected="false" tabindex="-1">After an auto-match</button>
+          </div>
+          <div class="match-panel" id="match-panel-candidates" role="tabpanel" aria-labelledby="match-tab-candidates" tabindex="0">
+            <div>
+              <h5>Two illustrative source records</h5>
+              <dl>
+                <div><dt>Record A</dt><dd class="match-value">Dr Mira Sen · <mark>SYN-482</mark><br>Lakeside Hosp</dd></div>
+                <div><dt>Record B</dt><dd class="match-value">M. Sen MD · <mark>SYN-482</mark><br>Lakeside Hospital</dd></div>
+              </dl>
+              <p class="match-note">The names, organisation and licence identifier are fictional.</p>
+            </div>
+            <div>
+              <h5>How the pair becomes a candidate</h5>
+              <ol class="match-stages">
+                <li><strong>Standardize source fields</strong>Normalize names and organisations while retaining source values and identifiers.</li>
+                <li><strong>Generate rule candidates</strong>Compare identifiers, standardized attributes, strings and phonetics. Techniques include Levenshtein and Jaro-Winkler.</li>
+                <li><strong>Assess and rank</strong>Semantic assessment adds a pair label, confidence and rationale. Here, the name, licence and organisation align.</li>
+              </ol>
+              <p class="match-note"><strong>Result:</strong> a ranked candidate pair with evidence attached.</p>
+            </div>
+          </div>
+          <div class="match-panel" id="match-panel-decision" role="tabpanel" aria-labelledby="match-tab-decision" tabindex="0" hidden>
+            <div>
+              <h5>What the system passes forward</h5>
+              <dl>
+                <div><dt>Auto-match</dt><dd>A proposed link with its rationale, confidence and source evidence.</dd></div>
+                <div><dt>Ambiguous pair</dt><dd>Thresholds route uncertain cases to stewards, with conflicting or missing fields visible.</dd></div>
+              </dl>
+              <p class="match-note match-gate"><strong>Approval gate</strong><br>Source validation and a steward decision precede a link or merge.</p>
+            </div>
+            <div>
+              <h5>What the steward can decide</h5>
+              <dl>
+                <div><dt>Accept</dt><dd>Approve a link once authoritative source evidence corroborates the relationship.</dd></div>
+                <div><dt>Reject</dt><dd>Keep records separate when verified evidence contradicts the proposed link.</dd></div>
+                <div><dt>Hold</dt><dd>Keep the pair unresolved until missing evidence can be checked.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
       </article>
       <h3 class="group-head">Deployed</h3>
       <article class="case" data-cat="gov master"><span class="domain">Property &amp; hospitality · Middle East</span><h3>Sovereign AI Master Data</h3><p>Sovereign AI environment on Huawei MaaS, with master data standardisation alongside it. Also featured above.</p><div class="figs">2 workstreams implemented<br>Huawei MaaS · SAP · Salesforce</div><p style="margin-top:10px"><span class="tag prod">Deployed</span><span class="tag">Sovereign AI</span></p></article>
@@ -764,32 +838,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     new ResizeObserver(updateNavOffset).observe(nav);
   }
 
-  // Hub stage tabs
-  var tabs=Array.from(document.querySelectorAll(".step-btn"));
-  var stageList=document.querySelector(".steps");
-  function selectTab(selectedTab){
-    stageList.style.setProperty("--hub-step", tabs.indexOf(selectedTab));
-    tabs.forEach(function(tab){
-      var selected=tab===selectedTab;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex=selected?0:-1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected;
-    });
-  }
-  tabs.forEach(function(tab, index){
-    tab.addEventListener("click", function(){selectTab(tab);});
-    tab.addEventListener("keydown", function(event){
-      var nextIndex;
-      switch(event.key){
-        case "ArrowLeft": nextIndex=(index+tabs.length-1)%tabs.length; break;
-        case "ArrowRight": nextIndex=(index+1)%tabs.length; break;
-        case "Home": nextIndex=0; break;
-        case "End": nextIndex=tabs.length-1; break;
-        default: return;
-      }
-      event.preventDefault();
-      selectTab(tabs[nextIndex]);
-      tabs[nextIndex].focus();
+  // The Hub and matching workflow each manage their own tab selection.
+  document.querySelectorAll("[data-stage-tabs]").forEach(function(stageList){
+    var tabs=Array.from(stageList.querySelectorAll('[role="tab"]'));
+    function selectTab(index){
+      stageList.style.setProperty("--active-step", index);
+      tabs.forEach(function(tab, tabIndex){
+        var selected=index===tabIndex;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex=selected?0:-1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected;
+      });
+    }
+    tabs.forEach(function(tab, index){
+      tab.addEventListener("click", function(){selectTab(index);});
+      tab.addEventListener("keydown", function(event){
+        var nextIndex;
+        switch(event.key){
+          case "ArrowLeft": nextIndex=(index+tabs.length-1)%tabs.length; break;
+          case "ArrowRight": nextIndex=(index+1)%tabs.length; break;
+          case "Home": nextIndex=0; break;
+          case "End": nextIndex=tabs.length-1; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectTab(nextIndex);
+        tabs[nextIndex].focus();
+      });
     });
   });
 
