@@ -82,6 +82,13 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 6px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .tile .num{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1}
+.stat-counter{position:relative;display:inline-block;font-variant-numeric:tabular-nums}
+.stat-counter[data-counting] .stat-final{opacity:0}
+.stat-frame{position:absolute;inset:0;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .stat-counter[data-counting] .stat-final{opacity:1}
+  .stat-frame{display:none}
+}
 .tile .lbl{font-family:"Libre Franklin",sans-serif;font-size:13.5px;font-weight:600;margin-top:8px}
 .tile .sub{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
 section{padding:52px 0 6px}
@@ -307,8 +314,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     </div>
 
     <div class="tiles" aria-label="Headline outcomes">
-      <div class="tile"><div class="num">1,000,000</div><div class="lbl">Material records in a single Hub run</div><div class="sub">0 lost or failed, 13M+ attributes, completed in 3 hours.</div></div>
-      <div class="tile"><div class="num">90,000 / 100,000</div><div class="lbl">Auto-matched of 100,000 assessed</div><div class="sub">Hybrid Entity Matching in production: 90,000 auto-matched of 100,000 assessed, 10,000 routed to stewards.</div></div>
+      <div class="tile"><div class="num"><span class="stat-counter"><span class="stat-final">1,000,000</span></span></div><div class="lbl">Material records in a single Hub run</div><div class="sub">0 lost or failed, 13M+ attributes, completed in 3 hours.</div></div>
+      <div class="tile"><div class="num"><span class="stat-counter"><span class="stat-final">90,000</span></span></div><div class="lbl">Auto-matched in production</div><div class="sub">Of 100,000 records assessed by Hybrid Entity Matching, 10,000 were routed to stewards.</div></div>
       <div class="tile"><div class="num">7 in 10</div><div class="lbl">Auto-classified into 27 categories</div><div class="sub">In the Hub run, COSMO AI classified 7 in 10 records into 27 categories. The other 3 in 10 went to a steward.</div></div>
       <div class="tile"><div class="num">12</div><div class="lbl">DI Labs AI engagements led</div><div class="sub">All 12 implemented: 1 in production, 2 deployed, 9 delivered. Plus 10+ accelerators and 40+ whitepapers at DI Labs.</div></div>
     </div>
@@ -693,6 +700,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       setTheme(event.matches?"dark":"light");
     }
   });
+
+  // Count the two headline volumes once, when they come into view.
+  var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  if("IntersectionObserver" in window && !reducedMotion.matches){
+    var formatCount=new Intl.NumberFormat("en-US");
+    var counterObserver=new IntersectionObserver(function(entries, observer){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting)return;
+        var counter=entry.target;
+        observer.unobserve(counter);
+        if(reducedMotion.matches)return;
+
+        var finalValue=counter.querySelector(".stat-final").textContent;
+        var target=Number(finalValue.replaceAll(",", ""));
+        var frame=document.createElement("span");
+        frame.className="stat-frame";
+        frame.setAttribute("aria-hidden", "true");
+        frame.textContent="0";
+        counter.append(frame);
+        counter.dataset.counting="";
+        var started=performance.now();
+        var lastPaint=started;
+
+        function updateCount(now){
+          var progress=Math.min(1, (now-started)/760);
+          if(progress===1 || reducedMotion.matches){
+            delete counter.dataset.counting;
+            frame.remove();
+            return;
+          }
+          if(now-lastPaint>=32){
+            frame.textContent=formatCount.format(Math.floor(target*(1-Math.pow(1-progress, 3))));
+            lastPaint=now;
+          }
+          requestAnimationFrame(updateCount);
+        }
+        requestAnimationFrame(updateCount);
+      });
+    }, {threshold:0.75});
+    document.querySelectorAll(".hero .stat-counter").forEach(function(counter){
+      counterObserver.observe(counter);
+    });
+  }
 
   // Keep section links clear of the sticky navigation as it wraps.
   var nav=document.querySelector("nav.top");
