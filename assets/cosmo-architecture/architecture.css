@@ -1,0 +1,213 @@
+/* Case-specific architecture. Atelier tokens; ordinary document flow at all sizes. */
+
+.cosmo-process{--cp-paper:#faf7f2;--cp-panel:#eee6dc;--cp-ink:#302922;--cp-copy:#574d43;--cp-rule:#d6cabe;--cp-accent:#70543b;container-type:inline-size}
+
+.cosmo-process .process-intro{max-width:70ch}
+
+.cosmo-process figure{margin:32px 0 0;border:1px solid var(--cp-rule);border-radius:12px;background:var(--cp-paper);overflow:hidden;color:var(--cp-ink)}
+
+.cosmo-process .cp-head{padding:32px 32px 24px;border-bottom:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cp-accent);margin:0 0 16px;font-weight:500}
+
+.cosmo-process .cp-title{font-size:38px;line-height:1.1;letter-spacing:-.04em;font-weight:400;margin:0 0 10px;border:0}
+
+.cosmo-process .cp-subtitle{font-size:15px;font-weight:500;margin:0 0 12px;color:var(--cp-ink)}
+
+.cosmo-process .cp-purpose{font-size:13px;line-height:1.75;max-width:65ch;color:var(--cp-copy);margin:0}
+
+.cosmo-process .cp-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;background:var(--cp-panel);border-bottom:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-phases li{padding:20px 16px;min-width:0;border-right:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-phases li:last-child{border-right:0}
+
+.cosmo-process .cp-phases .cp-phase-number{font-size:11px;display:block;color:var(--cp-accent);margin-bottom:10px;font-variant-numeric:tabular-nums}
+
+.cosmo-process .cp-phases strong{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+
+.cosmo-process .cp-phases small{display:block;font-size:12px;line-height:1.65;color:var(--cp-copy)}
+
+.cosmo-process .cp-main{padding:28px 32px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:32px}
+
+.cosmo-process .cp-section-title{font-size:11px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--cp-accent);margin:0 0 20px;font-weight:500}
+
+.cosmo-process .cp-source-list{display:grid;gap:18px}
+
+.cosmo-process .cp-source{padding-bottom:18px;border-bottom:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-source h5{font-size:14px;line-height:1.5;font-weight:500;margin:0 0 6px}
+
+.cosmo-process .cp-source p{font-size:12px;line-height:1.8;margin:0;color:var(--cp-copy)}
+
+.cosmo-process .cp-source .cp-brands{margin-top:6px;font-size:11px}
+
+.cosmo-process .cp-types{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+
+.cosmo-process .cp-types span{padding:5px 8px;border:1px solid var(--cp-rule);border-radius:3px;font-size:10px;line-height:1.5;color:var(--cp-copy)}
+
+.cosmo-process .cp-engine{border-left:1px solid var(--cp-rule);padding-left:28px}
+
+.cosmo-process .cp-stage-list{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:processing}
+
+.cosmo-process .cp-stage{counter-increment:processing;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;position:relative;padding:0 0 22px;min-width:0}
+
+.cosmo-process .cp-stage:before{content:counter(processing,decimal-leading-zero);width:26px;height:26px;display:grid;place-items:center;border:1px solid #bca58d;border-radius:50%;background:var(--cp-paper);font-size:10px;font-variant-numeric:tabular-nums;color:var(--cp-accent);z-index:1}
+
+.cosmo-process .cp-stage:not(:last-child):after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:1px;background:var(--cp-rule)}
+
+.cosmo-process .cp-stage:last-child{padding-bottom:0}
+
+.cosmo-process .cp-stage h5{font-size:14px;line-height:1.5;font-weight:500;margin:2px 0 6px}
+
+.cosmo-process .cp-stage p{font-size:12px;line-height:1.8;margin:0;color:var(--cp-copy)}
+
+.cosmo-process .cp-case-note{border-top:1px solid var(--cp-rule);padding-top:16px;margin:22px 0 0;font-size:12px;line-height:1.8;color:var(--cp-copy)}
+
+.cosmo-process .cp-case-note strong{font-weight:500;color:var(--cp-ink)}
+
+.cosmo-process .cp-capabilities{margin:0 32px;padding:24px 0;border-top:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-capabilities ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+
+.cosmo-process .cp-capabilities li{font-size:12px;line-height:1.65;padding-left:12px;border-left:2px solid #bca58d;color:var(--cp-copy)}
+
+.cosmo-process .cp-transfer{background:var(--cp-ink);color:var(--cp-paper);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+.cosmo-process .cp-transfer strong{font-size:14px;line-height:1.5;font-weight:500}
+
+.cosmo-process .cp-transfer span{font-size:11px;line-height:1.7;color:#e1d5c7}
+
+.cosmo-process .cp-platforms{padding:28px 32px 24px}
+
+.cosmo-process .cp-platforms>p{font-size:12px;line-height:1.8;color:var(--cp-copy);margin:0 0 20px;max-width:65ch}
+
+.cosmo-process .cp-apps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0;border:1px solid var(--cp-rule);border-radius:6px;overflow:hidden}
+
+.cosmo-process .cp-apps li{padding:18px 20px;border-bottom:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-apps li:nth-child(odd){border-right:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-apps li:nth-last-child(-n+2){border-bottom:0}
+
+.cosmo-process .cp-apps strong{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+
+.cosmo-process .cp-apps span{font-size:12px;line-height:1.7;color:var(--cp-copy)}
+
+.cosmo-process .cp-platforms .cp-more{margin:10px 0 0;font-size:11px}
+
+.cosmo-process .cp-people-value{margin:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--cp-rule);padding:24px 0}
+
+.cosmo-process .cp-people-value ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+
+.cosmo-process .cp-people-value li{font-size:12px;line-height:1.7;color:var(--cp-copy)}
+
+.cosmo-process .cp-people-value .cp-section-title{margin-bottom:12px}
+
+.cosmo-process .cp-outcome-note{font-size:10px;color:var(--cp-accent);margin:0 0 12px;line-height:1.6}
+
+.cosmo-process .cp-foundations{padding:24px 32px;background:var(--cp-panel);border-top:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-foundation-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin:0}
+
+.cosmo-process .cp-foundation-grid div{min-width:0}
+
+.cosmo-process .cp-foundation-grid dt{font-size:13px;line-height:1.5;font-weight:500;margin-bottom:5px}
+
+.cosmo-process .cp-foundation-grid dd{margin:0;font-size:11px;line-height:1.8;color:var(--cp-copy)}
+
+.cosmo-process .cp-caption{padding:20px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:10px;line-height:1.7;color:var(--cp-copy);border-top:1px solid var(--cp-rule)}
+
+.cosmo-process .cp-caption strong{font-weight:500;color:var(--cp-accent)}
+
+@container(max-width:620px){.cosmo-process .cp-main{grid-template-columns:1fr;gap:28px}.cosmo-process .cp-source-list{grid-template-columns:1fr 1fr;gap:20px}.cosmo-process .cp-engine{border-left:0;border-top:1px solid var(--cp-rule);padding:24px 0 0}.cosmo-process .cp-phases{grid-template-columns:1fr 1fr}.cosmo-process .cp-phases li:nth-child(2){border-right:0}.cosmo-process .cp-phases li:nth-child(-n+2){border-bottom:1px solid var(--cp-rule)}.cosmo-process .cp-capabilities ul{grid-template-columns:1fr 1fr}.cosmo-process .cp-transfer{align-items:flex-start;flex-direction:column;gap:6px}}
+
+@media(max-width:600px){.cosmo-process .cp-head,.cosmo-process .cp-main,.cosmo-process .cp-platforms,.cosmo-process .cp-foundations{padding:24px 20px}.cosmo-process .cp-title{font-size:34px}.cosmo-process .cp-main{grid-template-columns:1fr}.cosmo-process .cp-source-list{grid-template-columns:1fr}.cosmo-process .cp-engine{border-left:0;border-top:1px solid var(--cp-rule);padding:24px 0 0}.cosmo-process .cp-capabilities,.cosmo-process .cp-people-value{margin-inline:20px}.cosmo-process .cp-transfer,.cosmo-process .cp-caption{padding:20px}.cosmo-process .cp-capabilities ul,.cosmo-process .cp-apps,.cosmo-process .cp-people-value,.cosmo-process .cp-foundation-grid{grid-template-columns:1fr}.cosmo-process .cp-apps li:nth-child(odd){border-right:0}.cosmo-process .cp-apps li:nth-last-child(2){border-bottom:1px solid var(--cp-rule)}.cosmo-process .cp-source p,.cosmo-process .cp-source .cp-brands,.cosmo-process .cp-stage p,.cosmo-process .cp-purpose,.cosmo-process .cp-platforms>p,.cosmo-process .cp-apps span,.cosmo-process .cp-people-value li,.cosmo-process .cp-foundation-grid dd,.cosmo-process .cp-capabilities li{font-size:16px;line-height:1.7}.cosmo-process .cp-source h5,.cosmo-process .cp-stage h5,.cosmo-process .cp-apps strong,.cosmo-process .cp-foundation-grid dt{font-size:17px}.cosmo-process .cp-phases strong{font-size:15px}.cosmo-process .cp-phases small{font-size:13px}.cosmo-process .cp-transfer strong{font-size:16px}.cosmo-process .cp-transfer span{font-size:13px}}
+
+@media print{.cosmo-process figure{overflow:visible;background:#fff}.cosmo-process .cp-head,.cosmo-process .cp-phases,.cosmo-process .cp-source,.cosmo-process .cp-stage,.cosmo-process .cp-capabilities,.cosmo-process .cp-apps li,.cosmo-process .cp-foundation-grid div{break-inside:avoid}.cosmo-process .cp-transfer{background:#eee6dc;color:#302922}.cosmo-process .cp-transfer span{color:#574d43}}
+
+
+
+@media(max-width:600px){.cosmo-process .cp-case-note{font-size:16px}}
+
+/* One landscape architecture, matching the source PPT. No stacked overview. */
+
+.cosmo-process>.eyebrow,.cosmo-process>.process-intro.small{display:none}
+
+.cosmo-process>.process-intro{max-width:65ch}
+
+.cosmo-process .cv-scene{position:relative;width:100%;max-width:100%;box-sizing:border-box;margin:28px 0 0;background:#f6f2ec;border:1px solid #d6cabe;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px #3029220a}
+
+.cosmo-process .cv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #d6cabe;background:#fff;color:#574d43}
+
+.cosmo-process .cv-toolbar>span{font-size:12px;font-weight:500}
+
+.cosmo-process .cv-toolbar>div,.cv-dialog-bar>div{display:flex;align-items:center;gap:8px}
+
+.cosmo-process .cv-toolbar button,.cv-dialog-bar button{min-height:40px;border:1px solid #d6cabe;border-radius:6px;padding:8px 12px;font:500 11px/1.5 var(--font-sans);color:#574d43;background:#fff;cursor:pointer;white-space:nowrap}
+
+.cosmo-process .cv-toolbar .cv-expand{background:#302922;color:#fff;border-color:#302922}
+
+.cosmo-process .cv-toolbar button:disabled{cursor:default;opacity:.6}
+
+.cosmo-process .cv-toolbar button:focus-visible,.cv-dialog-bar button:focus-visible,.cv-viewport:focus-visible{outline:3px solid #977451;outline-offset:-3px}
+
+.cosmo-process .cv-viewport{width:100%;overflow:visible;overscroll-behavior:auto;background:#f6f2ec;line-height:0}
+
+.cosmo-process .cv-viewport>svg{display:block;width:100%;height:auto;max-width:none;margin-inline:auto}
+
+.cosmo-process .cv-reading-note{margin:0;padding:10px 18px;font-size:11px;line-height:1.6;color:#75685b;border-top:1px solid #e6ddd2}
+
+.cosmo-process .cd-signal{animation:cd-flow 3s linear infinite}
+
+@keyframes cd-flow{to{stroke-dashoffset:-42}}
+
+.cv-scene[data-paused=true] .cd-signal,.cv-scene[data-offscreen=true] .cd-signal,.cv-scene:not([data-enhanced=true]) .cd-signal{animation-play-state:paused}
+
+.cv-dialog{box-sizing:border-box;width:calc(100vw - 32px);max-width:1800px;height:calc(100dvh - 32px);max-height:none;margin:auto;padding:0;border:1px solid #bda991;border-radius:12px;background:#f6f2ec;color:#574d43;box-shadow:0 28px 100px #0005;overflow:hidden}
+
+.cv-dialog[open]{display:flex;flex-direction:column}
+
+.cv-dialog::backdrop{background:#302922b8}
+
+.cv-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;flex-shrink:0;border-bottom:1px solid #d6cabe;background:#fff}
+
+.cv-dialog-bar strong{font-size:14px;font-weight:500}
+
+.cv-dialog-bar button[data-cv-close]{background:#302922;color:#fff;border-color:#302922;margin-left:8px}
+
+.cv-dialog-bar button[data-cv-zoom]{min-width:42px;font-size:14px}
+
+.cv-dialog-body{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+
+.cosmo-process .cv-dialog-body .cv-viewport{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;padding:16px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-gutter:stable}
+
+.cosmo-process .cp-full-architecture{border:1px solid #d6cabe;border-radius:10px;background:#faf7f2;padding:0;margin-top:24px}
+
+.cosmo-process .cp-full-architecture>summary{font-size:14px;font-weight:500;padding:18px 22px;color:#355163;cursor:pointer;min-height:56px}
+
+.cosmo-process .cp-full-architecture>summary::marker{color:#76583f}
+
+.cosmo-process .cp-full-architecture>figure{margin:0;border-width:1px 0 0;border-radius:0 0 10px 10px}
+
+.cosmo-process .cp-source-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+
+.cosmo-process .cv-brand{display:flex;align-items:center;justify-content:center;min-width:0;background:#fff;border-radius:4px;padding:9px}
+
+.cosmo-process .cv-brand img{display:block;max-width:100%;width:112px;height:34px;object-fit:contain}
+
+@media(max-width:600px){.cosmo-process .cv-toolbar{padding:10px;flex-wrap:wrap}.cosmo-process .cv-toolbar>span{font-size:11px}.cosmo-process .cv-toolbar button{padding:7px 9px;font-size:10px}.cosmo-process .cv-reading-note{padding:10px;font-size:11px}.cv-dialog{width:100vw;height:100dvh;border-radius:0;border:0}.cv-dialog-bar{padding:10px;gap:8px;flex-wrap:wrap}.cv-dialog-bar strong{font-size:12px}.cv-dialog-bar button{padding:7px 9px}.cosmo-process .cv-dialog-body .cv-viewport{padding:8px}.cosmo-process .cp-source-logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(prefers-reduced-motion:reduce){.cosmo-process .cd-signal{animation:none}}
+
+@media print{.cosmo-process .cv-scene{display:none}.cosmo-process .cp-full-architecture{border:0}.cosmo-process .cp-full-architecture>summary{display:none}.cosmo-process .cp-full-architecture>figure{display:block;border:1px solid #d6cabe}}
+
+/* Portfolio typography and spacing for the imported process architecture. */
+#hub .cosmo-process{--font-sans:"Libre Franklin",Arial,sans-serif;padding:0;margin-top:36px}
+#cosmo-process-title{font-size:clamp(23px,3vw,32px);line-height:1.15;letter-spacing:-.025em;margin:0 0 8px}
+#hub .cosmo-process>.process-intro{color:var(--muted);margin:0}
+#hub .cosmo-process>.process-intro.small{display:block;margin-top:5px;font-size:14px}
+#hub .cosmo-process .cv-scene{margin-top:16px}
+#hub .cosmo-process .cv-dialog{color-scheme:light}
+#hub .cosmo-process :is(.cv-toolbar,.cv-dialog-bar,.cv-reading-note,.cp-full-architecture>summary){font-family:var(--font-sans)}
+#hub .cosmo-process .cv-dialog-bar button:disabled{cursor:default;opacity:.55}
